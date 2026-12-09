@@ -62,6 +62,89 @@
     canvas {
       touch-action: none;
     }
+  
+    /* Fullscreen & Hitbox Overlay (True Game Content Fullscreen) */
+    body.is-stage-fullscreen {
+      overflow: hidden !important;
+    }
+    body.is-stage-fullscreen > header,
+    body.is-stage-fullscreen > main > :not(#section-arcade),
+    body.is-stage-fullscreen #arcade-lobby,
+    body.is-stage-fullscreen > footer {
+      display: none !important;
+    }
+    body.is-stage-fullscreen > main {
+      max-width: none !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    body.is-stage-fullscreen #section-arcade {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+    }
+    #arcade-stage.stage-fullscreen,
+    #arcade-stage:fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 99999 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      overflow-y: auto !important;
+      background: #070b14 !important;
+      padding: 10px 14px !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    #arcade-stage.stage-fullscreen > div[id^="game-"]:not(.hidden),
+    #arcade-stage:fullscreen > div[id^="game-"]:not(.hidden) {
+      max-width: 100% !important;
+      width: 100% !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    #arcade-stage.stage-fullscreen #game-pvp-container:not(.hidden) > .grid,
+    #arcade-stage:fullscreen #game-pvp-container:not(.hidden) > .grid {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+    }
+    #arcade-stage.stage-fullscreen #game-pvp-container:not(.hidden) .lg\:col-span-2,
+    #arcade-stage:fullscreen #game-pvp-container:not(.hidden) .lg\:col-span-2 {
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: 0 !important;
+    }
+    #arcade-stage.stage-fullscreen > div[id^="game-"]:not(.hidden) .relative:has(canvas),
+    #arcade-stage:fullscreen > div[id^="game-"]:not(.hidden) .relative:has(canvas) {
+      flex: 1 1 auto !important;
+      height: auto !important;
+      min-height: 300px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      aspect-ratio: auto !important;
+    }
+    #arcade-stage.stage-fullscreen canvas,
+    #arcade-stage:fullscreen canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    #arcade-stage.show-hitboxes .sniper-target,
+    #arcade-stage.show-hitboxes .mole-btn,
+    #arcade-stage.show-hitboxes .defense-word,
+    #arcade-stage.show-hitboxes .memory-card {
+      outline: 2px dashed #22c55e !important;
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/50 via-slate-950 to-slate-950">
@@ -99,6 +182,7 @@
           <span class="text-xs font-semibold text-indigo-200">Lv.<span id="hud-level">1</span></span>
         </div>
 
+        <button id="btn-cheat-toggle" class="px-2.5 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-xs font-bold transition flex items-center gap-1 whitespace-nowrap" title="超級外掛：穿牆＋百發百中＋無限飛行">👑 外掛 (10,000分)</button>
         <button id="btn-wordbook" class="p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition" title="單字學習紀錄">
           <i data-lucide="book-open" class="w-4 h-4"></i>
         </button>
@@ -375,14 +459,14 @@
             <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-cyan-950 border border-cyan-500/20 flex flex-col items-center justify-center mb-3 relative">
               <div class="text-4xl mb-1">🚀</div>
               <span class="text-[10px] font-bold tracking-wider text-cyan-300 uppercase">手指拖曳・課程槍戰</span>
-              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">50 積分</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 15 積分</span>
             </div>
             <h3 class="text-sm font-extrabold text-white mb-1">星際單字槍戰</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed mb-3">直接用手指在畫面上滑動控制戰機並自動射擊！擊落任務單字敵機得強化與積分。</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] text-slate-400"><span>最高紀錄</span><span id="best-shooter" class="font-bold text-cyan-300">0 分</span></div>
-            <button data-launch-game="shooter" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs transition">花費 50 積分遊玩</button>
+            <button data-launch-game="shooter" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs transition">花費 15 積分遊玩</button>
           </div>
         </div>
 
@@ -392,14 +476,14 @@
             <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-rose-950 to-orange-950 border border-rose-500/20 flex flex-col items-center justify-center mb-3 relative">
               <div class="text-4xl mb-1">🎯</div>
               <span class="text-[10px] font-bold tracking-wider text-rose-300 uppercase">課程融入・限時狙擊</span>
-              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">40 積分</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 15 積分</span>
             </div>
             <h3 class="text-sm font-extrabold text-white mb-1">單字狙擊手</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed mb-3">45 秒內點選符合中文提示的英文標靶，連擊得分還可返還學習積分！</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] text-slate-400"><span>最高紀錄</span><span id="best-sniper" class="font-bold text-rose-300">0 分</span></div>
-            <button data-launch-game="sniper" class="w-full py-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 text-white font-bold text-xs transition">花費 40 積分遊玩</button>
+            <button data-launch-game="sniper" class="w-full py-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 text-white font-bold text-xs transition">花費 15 積分遊玩</button>
           </div>
         </div>
 
@@ -409,14 +493,14 @@
             <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-yellow-950 to-amber-950 border border-yellow-500/20 flex flex-col items-center justify-center mb-3 relative">
               <div class="text-4xl mb-1">👾</div>
               <span class="text-[10px] font-bold tracking-wider text-yellow-300 uppercase">課程融入・反應敲擊</span>
-              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">40 積分</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 15 積分</span>
             </div>
             <h3 class="text-sm font-extrabold text-white mb-1">單字打地鼠</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed mb-3">地鼠帶著課程單字探頭！眼明手快只敲擊符合中文意思的地鼠！</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] text-slate-400"><span>最高紀錄</span><span id="best-mole" class="font-bold text-yellow-300">0 分</span></div>
-            <button data-launch-game="mole" class="w-full py-2 rounded-xl bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-white font-bold text-xs transition">花費 40 積分遊玩</button>
+            <button data-launch-game="mole" class="w-full py-2 rounded-xl bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-white font-bold text-xs transition">花費 15 積分遊玩</button>
           </div>
         </div>
 
@@ -426,14 +510,14 @@
             <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-sky-950 to-blue-950 border border-sky-500/20 flex flex-col items-center justify-center mb-3 relative">
               <div class="text-4xl mb-1">☄️</div>
               <span class="text-[10px] font-bold tracking-wider text-sky-300 uppercase">課程融入・打字防線</span>
-              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">40 積分</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 15 積分</span>
             </div>
             <h3 class="text-sm font-extrabold text-white mb-1">英文打字防線</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed mb-3">隕石帶著單字與中文提示落下，快速打出正確英文單字發射飛彈攔截！</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] text-slate-400"><span>最高紀錄</span><span id="best-defense" class="font-bold text-sky-300">0 分</span></div>
-            <button data-launch-game="defense" class="w-full py-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs transition">花費 40 積分遊玩</button>
+            <button data-launch-game="defense" class="w-full py-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs transition">花費 15 積分遊玩</button>
           </div>
         </div>
 
@@ -443,14 +527,14 @@
             <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-amber-950 to-orange-950 border border-amber-500/20 flex flex-col items-center justify-center mb-3 relative">
               <div class="text-4xl mb-1">🧩</div>
               <span class="text-[10px] font-bold tracking-wider text-amber-300 uppercase">課程融入・配對解謎</span>
-              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">30 積分</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 10 積分</span>
             </div>
             <h3 class="text-sm font-extrabold text-white mb-1">單字記憶翻牌</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed mb-3">翻開卡片將英文單字與中文意思配對，全部消除獲得 +15 積分！</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] text-slate-400"><span>完成次數</span><span id="best-memory" class="font-bold text-amber-300">0 次</span></div>
-            <button data-launch-game="memory" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs transition">花費 30 積分遊玩</button>
+            <button data-launch-game="memory" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs transition">花費 10 積分遊玩</button>
           </div>
         </div>
 
@@ -522,16 +606,50 @@
           </div>
         </div>
 
-        <!-- Game 10: Neon Parkour -->
+        <!-- Game 9B: 2D Classic Knife Fight -->
+        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-rose-500/30 hover:border-rose-400/60 transition">
+          <div>
+            <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-rose-950 to-orange-950 border border-rose-500/20 flex flex-col items-center justify-center mb-3 relative">
+              <div class="text-4xl mb-1">🗡️</div>
+              <span class="text-[10px] font-bold tracking-wider text-rose-300 uppercase">俯視2D・近戰閃避</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 40 積分</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-white mb-1">2D 經典刀戰</h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed mb-3">經典俯視 2D 競技場！套用你的刀刃與護甲裝備，走位閃避並抓準距離近戰斬殺 AI！</p>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-[11px] text-slate-400"><span>勝場紀錄</span><span id="best-pvp2d-knife" class="font-bold text-rose-300">0 勝</span></div>
+            <button data-launch-game="pvp2d_knife" class="w-full py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-xs transition">花費 40 積分遊玩</button>
+          </div>
+        </div>
+
+        <!-- Game 9C: 2D Classic Gunfight -->
+        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-cyan-500/30 hover:border-cyan-400/60 transition">
+          <div>
+            <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-cyan-950 to-blue-950 border border-cyan-500/20 flex flex-col items-center justify-center mb-3 relative">
+              <div class="text-4xl mb-1">🔫</div>
+              <span class="text-[10px] font-bold tracking-wider text-cyan-300 uppercase">俯視2D・掩體槍戰</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 40 積分</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-white mb-1">2D 經典槍戰</h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed mb-3">經典俯視 2D 掩體槍戰！套用你購買的槍械與護甲，利用掩體走位與換彈節奏擊敗 AI！</p>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-[11px] text-slate-400"><span>勝場紀錄</span><span id="best-pvp2d-gun" class="font-bold text-cyan-300">0 勝</span></div>
+            <button data-launch-game="pvp2d_gun" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs transition">花費 40 積分遊玩</button>
+          </div>
+        </div>
+
+        <!-- Game 10: Parkour Spiral -->
         <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-teal-500/30 hover:border-teal-400/60 transition">
           <div>
-            <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-teal-950 to-cyan-950 border border-teal-500/20 flex flex-col items-center justify-center mb-3 relative">
-              <div class="text-4xl mb-1">🏃</div>
-              <span class="text-[10px] font-bold tracking-wider text-teal-300 uppercase">極限跳躍・跑酷挑戰</span>
+            <div class="h-28 rounded-xl bg-gradient-to-br from-sky-900 via-teal-950 to-emerald-950 border border-teal-500/20 flex flex-col items-center justify-center mb-3 relative">
+              <div class="text-4xl mb-1">🗼</div>
+              <span class="text-[10px] font-bold tracking-wider text-sky-300 uppercase">螺旋高塔・五大生態區</span>
               <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">90 積分</span>
             </div>
-            <h3 class="text-sm font-extrabold text-white mb-1">霓虹極限跑酷</h3>
-            <p class="text-[11px] text-slate-300 leading-relaxed mb-3">點擊螢幕進行跳躍與空中二段跳！閃避雷射障礙與尖刺，收集金幣衝刺最遠距離！</p>
+            <h3 class="text-sm font-extrabold text-white mb-1">螺旋高塔跑酷 (Parkour Spiral)</h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed mb-3">沿著巨型方塊螺旋高塔向上攀爬！跨越移動平台、脆裂方塊、熔岩陷阱與彈跳墊，挑戰 120m 塔頂！</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] text-slate-400"><span>最遠紀錄</span><span id="best-parkour" class="font-bold text-teal-300">0 m</span></div>
@@ -545,14 +663,31 @@
             <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-green-950 to-emerald-950 border border-green-500/20 flex flex-col items-center justify-center mb-3 relative">
               <div class="text-4xl mb-1">🟩</div>
               <span class="text-[10px] font-bold tracking-wider text-green-300 uppercase">網路爆紅・英文優惠價</span>
-              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">35 積分</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 10 積分</span>
             </div>
             <h3 class="text-sm font-extrabold text-white mb-1">單字猜猜樂 (Wordle)</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed mb-3">超紅 5 字母猜字遊戲！6 次機會內依據綠/黃/灰顏色線索猜出正確英文單字！</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] text-slate-400"><span>猜中勝場</span><span id="best-wordle" class="font-bold text-green-300">0 勝</span></div>
-            <button data-launch-game="wordle" class="w-full py-2 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold text-xs transition">花費 35 積分遊玩</button>
+            <button data-launch-game="wordle" class="w-full py-2 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold text-xs transition">花費 10 積分遊玩</button>
+          </div>
+        </div>
+
+        <!-- Game 13: AI Typing Speed Duel -->
+        <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-cyan-500/30 hover:border-cyan-400/60 transition">
+          <div>
+            <div class="h-28 rounded-xl bg-gradient-to-br from-slate-900 via-cyan-950 to-teal-950 border border-cyan-500/20 flex flex-col items-center justify-center mb-3 relative">
+              <div class="text-4xl mb-1">⌨️</div>
+              <span class="text-[10px] font-bold tracking-wider text-cyan-300 uppercase">課程融入・人機打字競速</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">特惠 10 積分</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-white mb-1">AI 極速打字競速</h3>
+            <p class="text-[11px] text-slate-300 leading-relaxed mb-3">與 AI 比賽英文單字打字速度！AI 每秒隨機 1～5 個字浮動出招，先打完者獲勝！</p>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-[11px] text-slate-400"><span>勝場紀錄</span><span id="best-typingduel" class="font-bold text-cyan-300">0 勝</span></div>
+            <button data-launch-game="typingduel" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-bold text-xs transition">花費 10 積分遊玩</button>
           </div>
         </div>
 
@@ -585,7 +720,32 @@
             </button>
             <h2 id="stage-title" class="text-base sm:text-lg font-extrabold text-white">遊戲舞台</h2>
           </div>
-          <div id="stage-hud" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="stage-hud" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold"></div>
+            <button id="btn-stage-cheat" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 text-xs font-bold border border-amber-400/50 flex items-center gap-1 transition whitespace-nowrap" title="超級外掛：穿牆＋百發百中＋無限飛行">👑 外掛</button>
+            <button id="btn-game-settings" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-cyan-500/40 flex items-center gap-1 transition" title="靈敏度與碰撞箱設定">
+              <span>⚙️ 設定</span>
+            </button>
+            <button id="btn-fullscreen-stage" class="px-2.5 py-1.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 text-xs font-bold border border-indigo-400/40 flex items-center gap-1 transition" title="切換全螢幕遊玩">
+              <span id="fullscreen-btn-label">🖥️ 全螢幕</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Game Settings Panel (Sensitivity + Hitbox Toggle) -->
+        <div id="game-settings-panel" class="hidden bg-slate-900/95 border border-cyan-500/35 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2.5 text-slate-200 font-bold">
+              <span>🎚️ 操作靈敏度：</span>
+              <input id="setting-sensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1.0" class="w-28 sm:w-36 accent-cyan-400 cursor-pointer" />
+              <span id="setting-sensitivity-val" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">1.0x</span>
+            </label>
+            <label class="flex items-center gap-2 text-slate-200 font-bold cursor-pointer select-none">
+              <input id="setting-hitboxes" type="checkbox" class="w-4 h-4 accent-emerald-400 rounded cursor-pointer" />
+              <span>🟩 顯示碰撞箱 (Hitbox)</span>
+            </label>
+          </div>
+          <button id="btn-reset-settings" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-bold transition">恢復預設</button>
         </div>
 
         <!-- Game 1: Shooter Container (FINGER / POINTER DIRECT CONTROL, NO BUTTONS) -->
@@ -606,7 +766,7 @@
               <h3 class="text-2xl font-black text-white mb-1">任務結束！</h3>
               <p id="shooter-over-desc" class="text-sm text-cyan-300 mb-5">本局得分：0</p>
               <div class="flex flex-wrap justify-center gap-3">
-                <button id="btn-shooter-replay" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm transition">再玩一局 (50 積分)</button>
+                <button id="btn-shooter-replay" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm transition">再玩一局 (15 積分)</button>
                 <button id="btn-shooter-learn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">去學英文賺積分</button>
               </div>
             </div>
@@ -624,7 +784,7 @@
               <div class="text-4xl mb-2">🎯</div>
               <h3 class="text-2xl font-black text-white mb-1">狙擊回合結束！</h3>
               <p id="sniper-over-desc" class="text-sm text-rose-300 mb-5">總得分：0</p>
-              <button id="btn-sniper-replay" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">再玩一局 (40 積分)</button>
+              <button id="btn-sniper-replay" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">再玩一局 (15 積分)</button>
             </div>
           </div>
         </div>
@@ -647,7 +807,7 @@
               <div class="text-4xl mb-2">☄️</div>
               <h3 class="text-2xl font-black text-white mb-1">防線結束！</h3>
               <p id="defense-over-desc" class="text-sm text-sky-300 mb-5">總得分：0</p>
-              <button id="btn-defense-replay" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition">再玩一局 (40 積分)</button>
+              <button id="btn-defense-replay" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition">再玩一局 (15 積分)</button>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -706,32 +866,126 @@
 
         <!-- Game 9: PVP Equipment Arena Container -->
         <div id="game-pvp-container" class="hidden space-y-4">
-          <!-- Mode & Shop Controls -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="lg:col-span-2 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-fuchsia-500/30 rounded-xl p-3">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold text-slate-300">對戰模式：</span>
-                  <button id="pvp-mode-knife" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">🔪 近距離刀戰</button>
-                  <button id="pvp-mode-gun" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 transition">🔫 槍戰對決</button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-300">模式：</span>
+                  <button id="pvp-mode-knife" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">🔪 3D 近戰刀戰</button>
+                  <button id="pvp-mode-gun" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 transition">🔫 3D 立體槍戰</button>
+                  <span class="text-xs font-bold text-slate-400 ml-1">難度：</span>
+                  <select id="pvp-diff-select" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-amber-300 border border-amber-500/40 outline-none">
+                    <option value="random" selected>🎲 隨機難度 (預設)</option>
+                    <option value="normal">普通 (AI戰術)</option>
+                    <option value="hard">困難 (擬真特戰)</option>
+                    <option value="hell">地獄 (極限反應)</option>
+                  </select>
                 </div>
-                <button id="btn-pvp-fight" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white text-xs font-extrabold shadow transition">⚔️ 開始對戰 AI</button>
+                <button id="btn-pvp-fight" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white text-xs font-extrabold shadow transition">⚔️ 開始 3D 對戰</button>
               </div>
 
-              <div class="relative w-full h-[360px] bg-slate-950 rounded-xl overflow-hidden border border-fuchsia-500/30">
+              <div id="pvp-viewport" class="relative w-full h-[400px] sm:h-[460px] bg-slate-950 rounded-xl overflow-hidden border border-fuchsia-500/30 select-none touch-none">
                 <canvas id="pvp-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-                <div id="pvp-overlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
-                  <div class="text-4xl mb-2">⚔️</div>
-                  <h3 id="pvp-over-title" class="text-xl font-black text-white mb-1">準備好迎接 AI 對手了嗎？</h3>
-                  <p id="pvp-over-desc" class="text-xs sm:text-sm text-fuchsia-300 mb-4">先在右側購買／裝備武器，選擇「近距離刀戰」或「槍戰對決」，按上方「開始對戰 AI」！<br>操作：手指在畫面滑動移動＋點擊／按住攻擊（鍵盤 WASD＋空白鍵）</p>
+
+                <!-- Roblox-style On-Screen 3D FPS Controls & HUD -->
+                <div id="pvp-touch-hud" class="hidden absolute inset-0 pointer-events-none select-none z-10">
+                  <!-- Top-Center Match Scoreboard -->
+                  <div class="absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md border border-white/15 rounded-xl px-2.5 py-1 shadow-lg">
+                    <div class="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-indigo-600/80 text-white text-xs font-black">
+                      <span>我方</span>
+                      <span id="pvp-hud-pl-hp">100</span>
+                    </div>
+                    <div class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-200 text-xs font-mono font-bold" id="pvp-hud-timer">00:00</div>
+                    <div class="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-rose-600/80 text-white text-xs font-black">
+                      <span id="pvp-hud-ai-hp">160</span>
+                      <span>AI</span>
+                    </div>
+                  </div>
+
+                  <!-- Top-Right Weapon & Grenade Hotbar -->
+                  <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                    <div class="px-2.5 py-1 rounded-xl bg-slate-900/75 border border-white/20 text-right">
+                      <div id="pvp-hud-weapon" class="text-[11px] font-black text-cyan-300 leading-tight">脈衝手槍</div>
+                      <div id="pvp-hud-ammo" class="text-xs font-mono font-black text-white leading-tight">12 / 12</div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-cyan-500/30 border-2 border-cyan-300/70 flex flex-col items-center justify-center text-white shadow">
+                      <span class="text-sm leading-none">💣</span>
+                      <span id="pvp-hud-nade" class="text-[9px] font-bold leading-none mt-0.5">就緒</span>
+                    </div>
+                  </div>
+                  <button id="pvp-btn-fs-toggle" type="button" class="pointer-events-auto absolute top-16 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/75 hover:bg-slate-800 border border-white/25 text-white text-[11px] font-bold shadow transition">✕ 退出全螢幕</button>
+
+                  <!-- Bottom-Left Virtual Joystick + Green HP Pill -->
+                  <div class="absolute bottom-3 left-3 flex flex-col items-start gap-2.5">
+                    <div id="pvp-joy-zone" class="pointer-events-auto relative w-24 h-24 rounded-full bg-slate-900/35 border-2 border-white/30 backdrop-blur-[2px] touch-none flex items-center justify-center ml-2">
+                      <div id="pvp-joy-knob" class="w-10 h-10 rounded-full bg-white/55 border border-white/80 shadow-md transition-transform duration-75"></div>
+                    </div>
+                    <div class="w-40 h-5 rounded-full bg-slate-900/85 border border-white/25 overflow-hidden relative shadow">
+                      <div id="pvp-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-150" style="width:100%"></div>
+                      <span id="pvp-hp-text" class="absolute inset-0 flex items-center justify-center text-[11px] font-black text-white drop-shadow">100 ♥</span>
+                    </div>
+                  </div>
+
+                  <!-- Bottom-Right Ergonomic Action Buttons Cluster (Screenshot Style) -->
+                  <div class="absolute bottom-3 right-3 w-48 h-44 pointer-events-none">
+                    <!-- Primary Fire / Slash (Large Top-Right Circle) -->
+                    <button id="pvp-btn-fire" type="button" class="pointer-events-auto absolute right-1 top-3 w-16 h-16 rounded-full bg-slate-900/55 active:bg-rose-500/70 border-2 border-white/60 text-white flex items-center justify-center shadow-xl active:scale-90 transition touch-none" title="開火 / 揮刀">
+                      <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="7"/>
+                        <line x1="12" y1="2" x2="12" y2="7"/>
+                        <line x1="12" y1="17" x2="12" y2="22"/>
+                        <line x1="2" y1="12" x2="7" y2="12"/>
+                        <line x1="17" y1="12" x2="22" y2="12"/>
+                      </svg>
+                    </button>
+
+                    <!-- Jump (Bottom-Right Up Arrow) -->
+                    <button id="pvp-btn-jump" type="button" class="pointer-events-auto absolute right-2 bottom-1 w-14 h-14 rounded-full bg-slate-900/55 active:bg-cyan-500/70 border-2 border-white/50 text-white flex items-center justify-center shadow-lg active:scale-90 transition touch-none" title="跳躍 (Space)">
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 4l-7 8h4.5v8h5v-8H19l-7-8z"/>
+                      </svg>
+                    </button>
+
+                    <!-- Dash / Slide (Middle-Left Arc) -->
+                    <button id="pvp-btn-dash" type="button" class="pointer-events-auto absolute right-16 bottom-4 w-12 h-12 rounded-full bg-slate-900/55 active:bg-amber-500/70 border-2 border-white/45 text-white flex items-center justify-center shadow-lg active:scale-90 transition touch-none" title="衝刺閃避 (Shift)">
+                      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 4l4 4-4 4"/>
+                        <path d="M4 8h13"/>
+                        <circle cx="8" cy="16" r="2.5"/>
+                        <path d="M11 16h7"/>
+                      </svg>
+                    </button>
+
+                    <!-- Reload / Quick Strike (Upper-Left Arc) -->
+                    <button id="pvp-btn-reload" type="button" class="pointer-events-auto absolute right-18 top-7 w-11 h-11 rounded-full bg-slate-900/55 active:bg-indigo-500/70 border-2 border-white/40 text-white flex items-center justify-center shadow-lg active:scale-90 transition touch-none" style="right: 4.5rem;" title="換彈 / 連擊 (R)">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 1 1-3-6.7"/>
+                        <polyline points="21 3 21 9 15 9"/>
+                      </svg>
+                    </button>
+
+                    <!-- Grenade Throw (Far-Left Button) -->
+                    <button id="pvp-btn-grenade" type="button" class="pointer-events-auto absolute top-0 w-10 h-10 rounded-full bg-slate-900/55 active:bg-emerald-500/70 border-2 border-white/40 text-white flex items-center justify-center shadow-lg active:scale-90 transition touch-none" style="right: 5.5rem;" title="手榴彈 (G)">
+                      <span class="text-base leading-none">💣</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="pvp-overlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
+                  <div class="text-4xl mb-2">🎯</div>
+                  <h3 id="pvp-over-title" class="text-xl font-black text-white mb-1">3D 戰術槍戰 &amp; 3D 刀戰競技場</h3>
+                  <p id="pvp-over-desc" class="text-xs sm:text-sm text-fuchsia-200 max-w-md mb-3 leading-relaxed">
+                    槍戰與刀戰全面升級為 <b>3D 第一人稱視角</b>！螢幕左下角配置虛擬搖桿與血量條，右下角配置開火／揮刀、跳躍、衝刺、換彈與手榴彈按鈕。<br>
+                    <span class="text-cyan-300">操作提示：</span>手機可直接拖曳畫面瞄準＋點擊螢幕按鈕；電腦支援 <b>WASD</b> 移動、<b>拖曳／Q·E</b> 轉向、<b>點擊／F</b> 攻擊、<b>Space</b> 跳躍、<b>Shift</b> 衝刺、<b>G</b> 手榴彈！
+                  </p>
                 </div>
               </div>
             </div>
 
             <!-- Equipment Shop -->
-            <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3.5 space-y-3 max-h-[420px] overflow-y-auto">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                <h4 class="text-sm font-extrabold text-amber-300">🛡️ 積分裝備商店</h4>
+            <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5 max-h-[520px] overflow-y-auto">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2 sticky top-0 bg-slate-900/95 z-10">
+                <h4 class="text-sm font-extrabold text-amber-300">🛡️ 積分軍火庫 (17款)</h4>
                 <span class="text-[11px] text-slate-400">永久解鎖</span>
               </div>
               <div id="pvp-shop-list" class="space-y-2 text-xs"></div>
@@ -739,14 +993,90 @@
           </div>
         </div>
 
-        <!-- Game 10: Neon Parkour Container -->
+        <!-- Game 9B/9C: 2D Classic PVP Container -->
+        <div id="game-pvp2d-container" class="hidden max-w-3xl mx-auto w-full space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="pvp2d-equip-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-bold">裝備載入中</span>
+              <select id="pvp2d-diff-select" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 font-bold outline-none">
+                <option value="easy">AI：簡單</option>
+                <option value="normal" selected>AI：普通</option>
+                <option value="hard">AI：困難</option>
+              </select>
+            </div>
+            <div class="text-[11px] text-slate-400">電腦：WASD移動・滑鼠瞄準射擊/揮刀・Shift衝刺・R換彈 ｜ 手機：左下搖桿・右下攻擊</div>
+          </div>
+          <div class="relative w-full h-[380px] sm:h-[430px] bg-slate-950 rounded-xl overflow-hidden border border-cyan-500/30 select-none touch-none">
+            <canvas id="pvp2d-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+            <!-- Mobile Touch Controls for 2D PVP -->
+            <div id="pvp2d-touch-hud" class="hidden absolute inset-0 pointer-events-none select-none z-10">
+              <div id="pvp2d-joy-zone" class="pointer-events-auto absolute bottom-3 left-3 w-24 h-24 rounded-full bg-slate-900/40 border-2 border-white/30 backdrop-blur-[2px] touch-none flex items-center justify-center">
+                <div id="pvp2d-joy-knob" class="w-10 h-10 rounded-full bg-white/55 border border-white/80 shadow-md"></div>
+              </div>
+              <div class="absolute bottom-3 right-3 flex items-end gap-2">
+                <button id="pvp2d-btn-reload" type="button" class="pointer-events-auto w-11 h-11 rounded-full bg-amber-600/80 border border-amber-300/60 text-white font-black text-[11px] shadow-lg active:scale-95">換彈</button>
+                <button id="pvp2d-btn-dash" type="button" class="pointer-events-auto w-12 h-12 rounded-full bg-cyan-600/80 border border-cyan-300/60 text-white font-black text-[11px] shadow-lg active:scale-95">衝刺</button>
+                <button id="pvp2d-btn-fire" type="button" class="pointer-events-auto w-16 h-16 rounded-full bg-rose-600/85 border-2 border-rose-300/70 text-white font-black text-xs shadow-xl active:scale-95">攻擊</button>
+              </div>
+            </div>
+            <div id="pvp2d-overlay" class="hidden absolute inset-0 bg-slate-950/88 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
+              <div class="text-4xl mb-2">⚔️</div>
+              <h3 id="pvp2d-over-title" class="text-2xl font-black text-white mb-1">2D 對戰結束</h3>
+              <p id="pvp2d-over-desc" class="text-sm text-cyan-300 mb-5"></p>
+              <button id="btn-pvp2d-replay" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm transition">再戰一局 (40 積分)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 10: 3D Neon Parkour Container -->
         <div id="game-parkour-container" class="hidden space-y-3">
-          <p class="text-xs text-teal-300 text-center">👆 點擊畫面（或按 空白鍵 / ▲）跳躍，空中再點一次可「二段跳」！</p>
-          <div class="relative w-full h-[320px] bg-slate-950 rounded-xl overflow-hidden border border-teal-500/30">
+          <p class="text-xs text-teal-300 text-center">🗼 螺旋高塔跑酷 (Parkour Spiral)！A/D 或左右搖桿繞塔移動，跳躍(可二段跳)＋衝刺攀登至 120m 塔頂！</p>
+          <div class="relative w-full h-[380px] sm:h-[440px] bg-slate-950 rounded-xl overflow-hidden border border-teal-500/30 select-none touch-none">
             <canvas id="parkour-canvas" class="w-full h-full block cursor-pointer"></canvas>
-            <div id="parkour-overlay" class="hidden absolute inset-0 bg-slate-950/88 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+
+            <!-- Roblox-style On-Screen 3D Parkour Controls & HUD -->
+            <div id="parkour-touch-hud" class="hidden absolute inset-0 pointer-events-none select-none z-10">
+              <!-- Top-Center Distance & Coins -->
+              <div class="absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-teal-400/30 rounded-xl px-3 py-1 shadow-lg">
+                <span id="pk-hud-dist" class="text-xs font-black text-teal-300">0 m</span>
+                <span class="text-slate-600">|</span>
+                <span id="pk-hud-coins" class="text-xs font-black text-amber-300">🪙 0</span>
+                <span class="text-slate-600">|</span>
+                <span id="pk-hud-speed" class="text-xs font-bold text-emerald-300">草原石階</span><span class="text-slate-600">|</span><span id="pk-hud-lives" class="text-xs font-bold text-rose-400">❤️❤️❤️</span>
+              </div>
+
+              <!-- Bottom-Left Virtual Joystick + Stamina Bar -->
+              <div class="absolute bottom-3 left-3 flex flex-col items-start gap-2.5">
+                <div id="pk-joy-zone" class="pointer-events-auto relative w-24 h-24 rounded-full bg-slate-900/35 border-2 border-white/30 backdrop-blur-[2px] touch-none flex items-center justify-center ml-2">
+                  <div id="pk-joy-knob" class="w-10 h-10 rounded-full bg-white/55 border border-white/80 shadow-md transition-transform duration-75"></div>
+                </div>
+                <div class="w-36 h-5 rounded-full bg-slate-900/85 border border-white/25 overflow-hidden relative shadow">
+                  <div id="pk-dash-bar" class="h-full bg-gradient-to-r from-teal-400 to-cyan-400 transition-all duration-100" style="width:100%"></div>
+                  <span id="pk-dash-text" class="absolute inset-0 flex items-center justify-center text-[11px] font-black text-white drop-shadow">⚡ 衝刺就緒</span>
+                </div>
+              </div>
+
+              <!-- Bottom-Right Jump & Dash Buttons -->
+              <div class="absolute bottom-3 right-3 w-40 h-36 pointer-events-none">
+                <button id="pk-btn-jump" type="button" class="pointer-events-auto absolute right-1 bottom-2 w-16 h-16 rounded-full bg-slate-900/55 active:bg-teal-500/70 border-2 border-white/60 text-white flex items-center justify-center shadow-xl active:scale-90 transition touch-none" title="跳躍 / 二段跳 (Space)">
+                  <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 4l-7 8h4.5v8h5v-8H19l-7-8z"/>
+                  </svg>
+                </button>
+                <button id="pk-btn-dash" type="button" class="pointer-events-auto absolute right-20 bottom-5 w-13 h-13 w-12 h-12 rounded-full bg-slate-900/55 active:bg-amber-500/70 border-2 border-white/45 text-white flex items-center justify-center shadow-lg active:scale-90 transition touch-none" title="空中衝刺無敵 (Shift)">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 4l4 4-4 4"/>
+                    <path d="M4 8h13"/>
+                    <circle cx="8" cy="16" r="2.5"/>
+                    <path d="M11 16h7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="parkour-overlay" class="hidden absolute inset-0 bg-slate-950/88 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
               <div class="text-4xl mb-2">🏃</div>
-              <h3 class="text-2xl font-black text-white mb-1">跑酷結束！</h3>
+              <h3 id="parkour-over-title" class="text-2xl font-black text-white mb-1">螺旋高塔挑戰結束！</h3>
               <p id="parkour-over-desc" class="text-sm text-teal-300 mb-5">本局距離：0 m</p>
               <button id="btn-parkour-replay" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm transition">再玩一局 (90 積分)</button>
             </div>
@@ -765,6 +1095,37 @@
             <button id="btn-wordle-submit" class="px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm transition">送出</button>
           </div>
           <div id="wordle-result" class="hidden rounded-xl p-4 text-center border space-y-2"></div>
+        </div>
+
+        <!-- Game 13: AI Typing Speed Duel Container -->
+        <div id="game-typingduel-container" class="hidden max-w-2xl mx-auto w-full space-y-4">
+          <div class="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-cyan-300">🧑 你：<span id="td-player-pct">0%</span> (<span id="td-player-cps">0.0</span> 字/秒)</span>
+              <span id="td-ai-speed-badge" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/30">🤖 AI 隨機速度：-- 字/秒</span>
+            </div>
+            <div class="space-y-2">
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div id="td-player-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-100" style="width:0%"></div>
+              </div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div id="td-ai-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-100" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative bg-slate-950 border border-cyan-500/30 rounded-xl p-5 space-y-4">
+            <div id="td-zh-hints" class="flex flex-wrap gap-1.5 text-[11px] text-slate-300"></div>
+            <div id="td-target-text" class="font-mono text-lg sm:text-xl leading-relaxed tracking-wide break-words bg-slate-900/80 p-4 rounded-xl border border-slate-800 select-none"></div>
+            <input id="typingduel-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="點擊這裡立即輸入上方英文單字..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-cyan-400/50 focus:border-cyan-300 text-white font-mono text-base outline-none" />
+
+            <div id="typingduel-overlay" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-4xl mb-2">⌨️</div>
+              <h3 id="td-over-title" class="text-2xl font-black text-white mb-1">比賽結束！</h3>
+              <p id="td-over-desc" class="text-sm text-cyan-300 mb-5"></p>
+              <button id="btn-typingduel-replay" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm transition">再戰一局 (10 積分)</button>
+            </div>
+          </div>
         </div>
 
         <!-- Game 12: Neon Breakout Container -->
@@ -1020,6 +1381,8 @@
       level: 1,
       dailyCount: 0,
       soundOn: true,
+      sensitivity: 1.0,
+      showHitboxes: false,
       activeTab: 'learn',
       learnMode: 'vocab',
       stageFilter: 'all',
@@ -1040,10 +1403,13 @@
       bestSnake: 0,
       runeLevel: 1,
       cipherWins: 0,
-      pvpWins: 0,
+      cheatOwned: false,
+      cheatEnabled: false,
+      pvpWins: 0, pvp2dKnifeWins: 0, pvp2dGunWins: 0,
       bestParkour: 0,
       wordleWins: 0,
       bestBreakout: 0,
+      typingduelWins: 0,
       pvpOwned: ['knife_basic', 'gun_basic', 'armor_basic'],
       pvpEquipped: { knife: 'knife_basic', gun: 'gun_basic', armor: 'armor_basic' }
     };
@@ -1062,6 +1428,8 @@
           level: state.level,
           dailyCount: state.dailyCount,
           soundOn: state.soundOn,
+          sensitivity: state.sensitivity,
+          showHitboxes: state.showHitboxes,
           learnedWords: state.learnedWords.slice(-30),
           bestShooter: state.bestShooter,
           bestSniper: state.bestSniper,
@@ -1071,10 +1439,13 @@
           bestSnake: state.bestSnake,
           runeLevel: state.runeLevel,
           cipherWins: state.cipherWins,
-          pvpWins: state.pvpWins,
+          cheatOwned: state.cheatOwned,
+          cheatEnabled: state.cheatEnabled,
+          pvpWins: state.pvpWins, pvp2dKnifeWins: state.pvp2dKnifeWins, pvp2dGunWins: state.pvp2dGunWins,
           bestParkour: state.bestParkour,
           wordleWins: state.wordleWins,
           bestBreakout: state.bestBreakout,
+          typingduelWins: state.typingduelWins,
           pvpOwned: state.pvpOwned,
           pvpEquipped: state.pvpEquipped
         }));
@@ -1271,6 +1642,8 @@
       document.getElementById('best-rune').textContent = `第 ${state.runeLevel} 關`;
       document.getElementById('best-cipher').textContent = `${state.cipherWins} 次`;
       document.getElementById('best-pvp').textContent = `${state.pvpWins} 勝`;
+      const b2k = document.getElementById('best-pvp2d-knife'); if (b2k) b2k.textContent = `${state.pvp2dKnifeWins || 0} 勝`;
+      const b2g = document.getElementById('best-pvp2d-gun'); if (b2g) b2g.textContent = `${state.pvp2dGunWins || 0} 勝`;
       document.getElementById('best-parkour').textContent = `${state.bestParkour} m`;
       document.getElementById('best-wordle').textContent = `${state.wordleWins} 勝`;
       document.getElementById('best-breakout').textContent = `${state.bestBreakout} 分`;
@@ -1544,15 +1917,17 @@
         const h = canvas.height;
         const p = shooterState.player;
 
-        // Direct Finger / Pointer Tracking
+        // Direct Finger / Pointer Tracking (with Sensitivity)
+        const sens = state.sensitivity || 1.0;
         if (shooterState.pointerActive) {
-          p.x += (shooterState.pointerX - p.x) * 0.35;
-          p.y += (shooterState.pointerY - p.y) * 0.35;
+          const lerp = Math.min(0.95, 0.35 * sens);
+          p.x += (shooterState.pointerX - p.x) * lerp;
+          p.y += (shooterState.pointerY - p.y) * lerp;
         } else {
-          if (keys['ArrowLeft'] || keys['KeyA']) p.x -= p.speed;
-          if (keys['ArrowRight'] || keys['KeyD']) p.x += p.speed;
-          if (keys['ArrowUp'] || keys['KeyW']) p.y -= p.speed;
-          if (keys['ArrowDown'] || keys['KeyS']) p.y += p.speed;
+          if (keys['ArrowLeft'] || keys['KeyA']) p.x -= p.speed * sens;
+          if (keys['ArrowRight'] || keys['KeyD']) p.x += p.speed * sens;
+          if (keys['ArrowUp'] || keys['KeyW']) p.y -= p.speed * sens;
+          if (keys['ArrowDown'] || keys['KeyS']) p.y += p.speed * sens;
         }
         p.x = Math.max(20, Math.min(w - 20, p.x));
         p.y = Math.max(30, Math.min(h - 24, p.y));
@@ -1589,7 +1964,24 @@
           shooterState.spawnTimer = Math.max(28, 56 - Math.floor(shooterState.score / 150));
         }
 
-        shooterState.bullets.forEach(b => { b.x += b.vx; b.y += b.vy; });
+        shooterState.bullets.forEach(b => {
+          if (isCheatActive() && shooterState.enemies.length > 0) {
+            const targets = shooterState.enemies.filter(e => e.isTarget);
+            if (targets.length > 0) {
+            const poolE = targets;
+            let bestE = poolE[0], bestD = Infinity;
+            for (const e of poolE) {
+              const d = Math.hypot(e.x - b.x, e.y - b.y);
+              if (d < bestD) { bestD = d; bestE = e; }
+            }
+            const ang = Math.atan2(bestE.y - b.y, bestE.x - b.x);
+            const spd = Math.max(9, Math.hypot(b.vx, b.vy));
+            b.vx = Math.cos(ang) * spd;
+            b.vy = Math.sin(ang) * spd;
+            }
+          }
+          b.x += b.vx; b.y += b.vy;
+        });
         shooterState.bullets = shooterState.bullets.filter(b => b.y > -20 && b.x > -20 && b.x < w + 20);
 
         for (let i = shooterState.enemies.length - 1; i >= 0; i--) {
@@ -1701,6 +2093,23 @@
           document.getElementById('shooter-over-desc').textContent = `本局得分：${shooterState.score} 分（最高紀錄：${state.bestShooter} 分）`;
           document.getElementById('shooter-overlay').classList.remove('hidden');
           return;
+        }
+        if (state.showHitboxes) {
+          ctx.save();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#22c55e';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeRect(p.x - 16, p.y - 16, 32, 32);
+          ctx.strokeStyle = '#ef4444';
+          shooterState.enemies.forEach(e => {
+            ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeRect(e.x - e.r, e.y - e.r, e.r * 2, e.r * 2);
+          });
+          ctx.strokeStyle = '#38bdf8';
+          shooterState.bullets.forEach(b => {
+            ctx.strokeRect(b.x - 6, b.y - 8, 12, 16);
+          });
+          ctx.restore();
         }
         shooterRAF = requestAnimationFrame(loop);
       }
@@ -1864,9 +2273,9 @@
           updateHUD();
           const res = document.getElementById('mole-result');
           res.innerHTML = `<div class="font-extrabold text-base">👾 時間到！得分 ${moleState.score} 分（返還 +${reward} 積分）</div>
-            <button id="btn-mole-again" class="px-4 py-2 rounded-xl bg-yellow-600 hover:bg-yellow-500 text-white text-xs font-bold">再玩一局 (40 積分)</button>`;
+            <button id="btn-mole-again" class="px-4 py-2 rounded-xl bg-yellow-600 hover:bg-yellow-500 text-white text-xs font-bold">再玩一局 (15 積分)</button>`;
           res.classList.remove('hidden');
-          document.getElementById('btn-mole-again').addEventListener('click', () => launchGame('mole', 40));
+          document.getElementById('btn-mole-again').addEventListener('click', () => launchGame('mole', 15));
         }
       }, 1000);
     }
@@ -2022,9 +2431,9 @@
                 state.memoryWins += 1; state.points += 15; updateHUD();
                 const res = document.getElementById('memory-result');
                 res.innerHTML = `<div class="font-extrabold text-base">🎉 全部配對成功！共用了 ${memoryMoves} 步（獎勵 +15 積分）</div>
-                  <button id="btn-memory-again" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">再玩一局 (30 積分)</button>`;
+                  <button id="btn-memory-again" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">再玩一局 (10 積分)</button>`;
                 res.classList.remove('hidden');
-                document.getElementById('btn-memory-again').addEventListener('click', () => launchGame('memory', 30));
+                document.getElementById('btn-memory-again').addEventListener('click', () => launchGame('memory', 10));
               }
             } else {
               memoryLock = true;
@@ -2071,8 +2480,12 @@
         if (!snakeState || !snakeState.running) return;
         snakeState.dir = snakeState.nextDir;
         const head = { x: snakeState.body[0].x + snakeState.dir.x, y: snakeState.body[0].y + snakeState.dir.y };
+        if (isCheatActive()) {
+          head.x = (head.x + gridCount) % gridCount;
+          head.y = (head.y + gridCount) % gridCount;
+        }
 
-        if (head.x < 0 || head.x >= gridCount || head.y < 0 || head.y >= gridCount || snakeState.body.some(s => s.x === head.x && s.y === head.y)) {
+        if ((!isCheatActive() && (head.x < 0 || head.x >= gridCount || head.y < 0 || head.y >= gridCount)) || snakeState.body.some(s => s.x === head.x && s.y === head.y)) {
           snakeState.running = false;
           stopSnake();
           playTone('boom');
@@ -2106,7 +2519,19 @@
           ctx.fillStyle = idx === 0 ? '#a3e635' : '#4d7c0f';
           ctx.fillRect(seg.x * cell + 1, seg.y * cell + 1, cell - 2, cell - 2);
         });
-      }, 125);
+      
+        if (state.showHitboxes) {
+          ctx.save();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#ef4444';
+          ctx.strokeRect(snakeState.food.x * cell + 1, snakeState.food.y * cell + 1, cell - 2, cell - 2);
+          ctx.strokeStyle = '#22c55e';
+          snakeState.body.forEach(seg => {
+            ctx.strokeRect(seg.x * cell + 1, seg.y * cell + 1, cell - 2, cell - 2);
+          });
+          ctx.restore();
+        }
+}, 125);
     }
 
     // ==================== GAME 7: RUNE LIGHTS-OUT ====================
@@ -2204,63 +2629,189 @@
       }
     }
 
-    // ==================== GAME 9: PVP EQUIPMENT ARENA ====================
+    const CHEAT_COST = 10000;
+    function isCheatActive() {
+      return !!(state.cheatOwned && state.cheatEnabled);
+    }
+    function updateCheatButton() {
+      ['btn-cheat-toggle', 'btn-stage-cheat'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const roundCls = id === 'btn-stage-cheat' ? 'rounded-xl' : 'rounded-full';
+        if (!state.cheatOwned && CHEAT_COST > 0) {
+          btn.className = `px-2.5 py-1.5 ${roundCls} bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-xs font-bold transition flex items-center gap-1 whitespace-nowrap`;
+          btn.textContent = `👑 外掛 (${CHEAT_COST.toLocaleString()}分)`;
+        } else if (state.cheatEnabled) {
+          btn.className = `px-2.5 py-1.5 ${roundCls} bg-gradient-to-r from-amber-500 to-fuchsia-600 border border-amber-300 text-white text-xs font-extrabold shadow-lg shadow-amber-500/30 transition flex items-center gap-1 whitespace-nowrap`;
+          btn.textContent = '👑 外掛：開啟中';
+        } else {
+          btn.className = `px-2.5 py-1.5 ${roundCls} bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-200 text-xs font-bold transition flex items-center gap-1 whitespace-nowrap`;
+          btn.textContent = '👑 外掛：已關閉';
+        }
+      });
+    }
+    function toggleOrBuyCheat() {
+      if (!state.cheatOwned && CHEAT_COST === 0) {
+        state.cheatOwned = true;
+      }
+      if (!state.cheatOwned) {
+        if (state.points < CHEAT_COST) {
+          playTone('wrong');
+          showToast(`👑 積分不足！創世神級外掛（穿牆＋百發百中＋飛行）需要 ${CHEAT_COST.toLocaleString()} 積分！`, 'warn');
+          return;
+        }
+        state.points -= CHEAT_COST;
+        state.cheatOwned = true;
+        state.cheatEnabled = true;
+        playTone('coin');
+        showToast('👑 已解鎖並開啟「創世神級外掛」！穿牆＋百發百中＋飛行生效中！', 'success');
+      } else {
+        state.cheatEnabled = !state.cheatEnabled;
+        playTone('click');
+        showToast(state.cheatEnabled ? '👑 神級外掛已開啟（穿牆・百發百中・飛行）' : '👑 神級外掛已暫時關閉', 'info');
+      }
+      updateHUD();
+      updateCheatButton();
+      if (typeof renderPvpShop === 'function' && document.getElementById('pvp-shop-list')) renderPvpShop();
+    }
+
+    // ==================== GAME 9: PVP EQUIPMENT ARENA (3D FPS GUN & 3D KNIFE + ON-SCREEN HUD) ====================
     const PVP_SHOP_ITEMS = [
-      { id: 'knife_basic', slot: 'knife', name: '新手短刀', desc: '近戰傷害 18', cost: 0, dmg: 18, color: '#94a3b8' },
-      { id: 'knife_katana', slot: 'knife', name: '蒼穹武士刀', desc: '近戰傷害 30・長距離', cost: 120, dmg: 30, color: '#38bdf8' },
-      { id: 'knife_flame', slot: 'knife', name: '烈焰雙刃', desc: '近戰傷害 45・高爆擊', cost: 250, dmg: 45, color: '#f97316' },
-      { id: 'gun_basic', slot: 'gun', name: '脈衝手槍', desc: '子彈傷害 15', cost: 0, dmg: 15, rate: 18, color: '#cbd5e1' },
-      { id: 'gun_smg', slot: 'gun', name: '迅捷衝鋒槍', desc: '傷害 18・極快射速', cost: 150, dmg: 18, rate: 8, color: '#a855f7' },
-      { id: 'gun_rail', slot: 'gun', name: '雷射狙擊步槍', desc: '傷害 42・高速穿透', cost: 300, dmg: 42, rate: 20, color: '#22d3ee' },
-      { id: 'armor_basic', slot: 'armor', name: '新手布甲', desc: '最大 HP 100', cost: 0, hp: 100 },
-      { id: 'armor_titan', slot: 'armor', name: '鈦合金戰甲', desc: '最大 HP 160', cost: 160, hp: 160 },
-      { id: 'armor_quantum', slot: 'armor', name: '量子能量盾甲', desc: '最大 HP 240', cost: 320, hp: 240 }
+      // Knives (5)
+      { id: 'knife_basic', slot: 'knife', name: '新手短刀', desc: '近戰傷害 18・標準距離', cost: 0, dmg: 18, reach: 1.55, cd: 16, crit: 0.12, color: '#94a3b8' },
+      { id: 'knife_katana', slot: 'knife', name: '蒼穹武士刀', desc: '傷害 30・長距離斬擊', cost: 120, dmg: 30, reach: 1.95, cd: 15, crit: 0.18, color: '#38bdf8' },
+      { id: 'knife_flame', slot: 'knife', name: '烈焰雙刃', desc: '傷害 45・25% 火焰爆擊', cost: 250, dmg: 45, reach: 1.75, cd: 14, crit: 0.25, color: '#f97316' },
+      { id: 'knife_butterfly', slot: 'knife', name: '暗影蝴蝶刀', desc: '傷害 38・極速連斬＋突進', cost: 380, dmg: 38, reach: 1.85, cd: 10, crit: 0.30, color: '#c084fc' },
+      { id: 'knife_saber', slot: 'knife', name: '虛空光劍', desc: '傷害 65・超長破甲斬擊', cost: 550, dmg: 65, reach: 2.25, cd: 13, crit: 0.35, color: '#22d3ee' },
+      // Guns (7)
+      { id: 'gun_basic', slot: 'gun', name: '脈衝手槍', desc: '傷害 16・彈匣 12・精準單發', cost: 0, dmg: 16, rate: 16, pellets: 1, spread: 0.02, speed: 0.28, mag: 12, reload: 45, splash: 0, color: '#cbd5e1' },
+      { id: 'gun_shotgun', slot: 'gun', name: '雙管霰彈槍', desc: '5發散射×11傷・近戰毀滅', cost: 110, dmg: 11, rate: 28, pellets: 5, spread: 0.14, speed: 0.24, mag: 6, reload: 60, splash: 0, color: '#fbbf24' },
+      { id: 'gun_smg', slot: 'gun', name: '迅捷衝鋒槍', desc: '傷害 14・彈匣 28・極速壓制', cost: 160, dmg: 14, rate: 6, pellets: 1, spread: 0.06, speed: 0.28, mag: 28, reload: 50, splash: 0, color: '#a855f7' },
+      { id: 'gun_rifle', slot: 'gun', name: '戰術突擊步槍', desc: '傷害 24・彈匣 24・穩定全自動', cost: 240, dmg: 24, rate: 9, pellets: 1, spread: 0.03, speed: 0.32, mag: 24, reload: 52, splash: 0, color: '#38bdf8' },
+      { id: 'gun_rail', slot: 'gun', name: '雷射狙擊步槍', desc: '傷害 58・超高速穿透光束', cost: 340, dmg: 58, rate: 26, pellets: 1, spread: 0.004, speed: 0.52, mag: 6, reload: 65, splash: 0, color: '#22d3ee' },
+      { id: 'gun_minigun', slot: 'gun', name: '電漿格林機槍', desc: '傷害 17・彈匣 45・狂暴彈幕', cost: 480, dmg: 17, rate: 4, pellets: 1, spread: 0.08, speed: 0.30, mag: 45, reload: 75, splash: 0, color: '#f43f5e' },
+      { id: 'gun_rocket', slot: 'gun', name: '離子火箭砲', desc: '傷害 75・範圍爆炸震退敵人', cost: 650, dmg: 75, rate: 36, pellets: 1, spread: 0.015, speed: 0.19, mag: 4, reload: 75, splash: 1.5, color: '#fb7185' },
+      // Armors (5)
+      { id: 'armor_basic', slot: 'armor', name: '新手布甲', desc: '最大 HP 100', cost: 0, hp: 100, dr: 0, regen: 0 },
+      { id: 'armor_titan', slot: 'armor', name: '鈦合金戰甲', desc: 'HP 160・減傷 12%', cost: 160, hp: 160, dr: 0.12, regen: 0 },
+      { id: 'armor_quantum', slot: 'armor', name: '量子能量盾甲', desc: 'HP 240・減傷 22%', cost: 320, hp: 240, dr: 0.22, regen: 0.02 },
+      { id: 'armor_nano', slot: 'armor', name: '奈米再生裝甲', desc: 'HP 280・減傷 15%＋每秒回血', cost: 460, hp: 280, dr: 0.15, regen: 0.07 },
+      { id: 'armor_mech', slot: 'armor', name: '泰坦機甲核心', desc: 'HP 380・減傷 25%＋高速再生', cost: 680, hp: 380, dr: 0.25, regen: 0.11 }
     ];
 
     let pvpRAF = null;
-    let pvpMode = 'knife'; // 'knife' | 'gun'
+    let pvpMode = 'knife';
     let pvpState = null;
 
-    function stopPvp() { if (pvpRAF) { cancelAnimationFrame(pvpRAF); pvpRAF = null; } }
+    let pvpIsFullscreen = false;
+    function setPvpFullscreen(enable) {
+      pvpIsFullscreen = !!enable;
+      const vp = document.getElementById('pvp-viewport');
+      const canvas = document.getElementById('pvp-canvas');
+      const fsBtn = document.getElementById('pvp-btn-fs-toggle');
+      if (!vp || !canvas) return;
+      if (pvpIsFullscreen) {
+        vp.classList.remove('relative', 'w-full', 'h-[400px]', 'sm:h-[460px]', 'rounded-xl', 'border', 'border-fuchsia-500/30');
+        vp.classList.add('fixed', 'inset-0', 'z-[80]', 'w-screen', 'h-[100dvh]', 'rounded-none', 'border-0');
+        document.body.style.overflow = 'hidden';
+        if (fsBtn) fsBtn.textContent = '✕ 退出全螢幕';
+      } else {
+        vp.classList.remove('fixed', 'inset-0', 'z-[80]', 'w-screen', 'h-[100dvh]', 'rounded-none', 'border-0');
+        vp.classList.add('relative', 'w-full', 'h-[400px]', 'sm:h-[460px]', 'rounded-xl', 'border', 'border-fuchsia-500/30');
+        document.body.style.overflow = '';
+        if (fsBtn) fsBtn.textContent = '⛶ 放大全螢幕';
+      }
+      const rect = vp.getBoundingClientRect();
+      canvas.width = Math.max(320, Math.round(rect.width || window.innerWidth));
+      canvas.height = Math.max(240, Math.round(rect.height || window.innerHeight));
+    }
+
+    window.addEventListener('resize', () => {
+      if (pvpIsFullscreen && pvpState && pvpState.running) {
+        const vp = document.getElementById('pvp-viewport');
+        const canvas = document.getElementById('pvp-canvas');
+        if (vp && canvas) {
+          const rect = vp.getBoundingClientRect();
+          canvas.width = Math.max(320, Math.round(rect.width || window.innerWidth));
+          canvas.height = Math.max(240, Math.round(rect.height || window.innerHeight));
+        }
+      }
+    });
+
+    function stopPvp() {
+      if (pvpRAF) { cancelAnimationFrame(pvpRAF); pvpRAF = null; }
+      const hud = document.getElementById('pvp-touch-hud');
+      if (hud) hud.classList.add('hidden');
+      setPvpFullscreen(false);
+    }
 
     function renderPvpShop() {
       const list = document.getElementById('pvp-shop-list');
       list.innerHTML = '';
-      PVP_SHOP_ITEMS.forEach(item => {
-        const owned = state.pvpOwned.includes(item.id);
-        const equipped = state.pvpEquipped[item.slot] === item.id;
-        const row = document.createElement('div');
-        row.className = `p-2.5 rounded-lg border flex items-center justify-between gap-2 ${equipped ? 'bg-fuchsia-950/50 border-fuchsia-400' : 'bg-slate-950/80 border-slate-800'}`;
-        row.innerHTML = `
-          <div>
-            <div class="font-bold text-white">${item.name}</div>
-            <div class="text-[10px] text-slate-400">${item.desc}</div>
-          </div>
-          <button class="px-2.5 py-1 rounded-md font-bold text-[11px] transition ${
-            equipped ? 'bg-fuchsia-600 text-white' : owned ? 'bg-slate-700 hover:bg-slate-600 text-cyan-200' : 'bg-amber-600 hover:bg-amber-500 text-white'
-          }">${equipped ? '已裝備' : owned ? '裝備' : item.cost + ' 分'}</button>
-        `;
-        row.querySelector('button').addEventListener('click', () => {
-          if (equipped) return;
-          if (owned) {
-            state.pvpEquipped[item.slot] = item.id;
-            playTone('click');
-          } else {
-            if (state.points < item.cost) {
-              playTone('wrong');
-              showToast(`積分不足！需要 ${item.cost} 積分才能購買 ${item.name}`, 'warn');
-              return;
+      const cheatHdr = document.createElement('div');
+      cheatHdr.className = 'text-[11px] font-black text-amber-300 pt-1 pb-0.5';
+      cheatHdr.textContent = '👑 終極外掛模組';
+      list.appendChild(cheatHdr);
+      const cheatRow = document.createElement('div');
+      cheatRow.className = `p-2 rounded-lg border flex items-center justify-between gap-2 ${isCheatActive() ? 'bg-amber-950/60 border-amber-400' : 'bg-slate-950/80 border-amber-500/40'}`;
+      cheatRow.innerHTML = `
+        <div>
+          <div class="font-bold text-amber-200 text-[11px]">創世神級外掛</div>
+          <div class="text-[10px] text-slate-300">穿牆＋子彈百發百中＋無限飛行</div>
+        </div>
+        <button class="px-2.5 py-1 rounded-md font-bold text-[10px] shrink-0 transition ${
+          isCheatActive() ? 'bg-amber-500 text-slate-950' : state.cheatOwned ? 'bg-slate-700 hover:bg-slate-600 text-amber-200' : 'bg-gradient-to-r from-amber-600 to-fuchsia-600 hover:from-amber-500 hover:to-fuchsia-500 text-white'
+        }">${isCheatActive() ? '開啟中' : state.cheatOwned ? '已關閉' : CHEAT_COST.toLocaleString() + ' 分'}</button>
+      `;
+      cheatRow.querySelector('button').addEventListener('click', toggleOrBuyCheat);
+      list.appendChild(cheatRow);
+
+      const groups = [
+        { title: '🔪 近戰刀刃', slot: 'knife' },
+        { title: '🔫 遠程槍械', slot: 'gun' },
+        { title: '🛡️ 防護裝甲', slot: 'armor' }
+      ];
+      groups.forEach(g => {
+        const hdr = document.createElement('div');
+        hdr.className = 'text-[11px] font-black text-cyan-300 pt-1 pb-0.5';
+        hdr.textContent = g.title;
+        list.appendChild(hdr);
+        PVP_SHOP_ITEMS.filter(x => x.slot === g.slot).forEach(item => {
+          const owned = state.pvpOwned.includes(item.id);
+          const equipped = state.pvpEquipped[item.slot] === item.id;
+          const row = document.createElement('div');
+          row.className = `p-2 rounded-lg border flex items-center justify-between gap-2 ${equipped ? 'bg-fuchsia-950/50 border-fuchsia-400' : 'bg-slate-950/80 border-slate-800'}`;
+          row.innerHTML = `
+            <div>
+              <div class="font-bold text-white text-[11px]">${item.name}</div>
+              <div class="text-[10px] text-slate-400">${item.desc}</div>
+            </div>
+            <button class="px-2.5 py-1 rounded-md font-bold text-[10px] shrink-0 transition ${
+              equipped ? 'bg-fuchsia-600 text-white' : owned ? 'bg-slate-700 hover:bg-slate-600 text-cyan-200' : 'bg-amber-600 hover:bg-amber-500 text-white'
+            }">${equipped ? '已裝備' : owned ? '裝備' : item.cost + ' 分'}</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            if (equipped) return;
+            if (owned) {
+              state.pvpEquipped[item.slot] = item.id;
+              playTone('click');
+            } else {
+              if (state.points < item.cost) {
+                playTone('wrong');
+                showToast(`積分不足！需要 ${item.cost} 積分才能購買 ${item.name}`, 'warn');
+                return;
+              }
+              state.points -= item.cost;
+              state.pvpOwned.push(item.id);
+              state.pvpEquipped[item.slot] = item.id;
+              playTone('coin');
+              showToast(`🛡️ 已購買並裝備「${item.name}」！`, 'success');
             }
-            state.points -= item.cost;
-            state.pvpOwned.push(item.id);
-            state.pvpEquipped[item.slot] = item.id;
-            playTone('coin');
-            showToast(`🛡️ 已購買並裝備「${item.name}」！`, 'success');
-          }
-          updateHUD();
-          renderPvpShop();
+            updateHUD();
+            renderPvpShop();
+          });
+          list.appendChild(row);
         });
-        list.appendChild(row);
       });
     }
 
@@ -2268,174 +2819,798 @@
       stopPvp();
       renderPvpShop();
       document.getElementById('pvp-overlay').classList.remove('hidden');
-      document.getElementById('pvp-over-title').textContent = '準備好迎接 AI 對手了嗎？';
+      document.getElementById('pvp-over-title').textContent = '3D 戰術槍戰 & 3D 刀戰競技場';
+    }
+
+    const PVP_MAP_3D = [
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,2,2,0,0,0,0,0,0,3,3,0,1],
+      [1,0,2,0,0,0,3,3,0,0,0,3,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,3,0,2,0,0,2,0,3,0,0,1],
+      [1,0,0,3,0,0,0,0,0,0,3,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,3,0,2,0,0,2,0,3,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,3,0,0,0,2,2,0,0,0,2,0,1],
+      [1,0,3,3,0,0,0,0,0,0,2,2,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    ];
+
+    function isMapWall(x, y) {
+      const mx = Math.floor(x), my = Math.floor(y);
+      if (my < 0 || my >= PVP_MAP_3D.length || mx < 0 || mx >= PVP_MAP_3D[0].length) return 1;
+      return PVP_MAP_3D[my][mx];
+    }
+
+    function hasLineOfSight3D(x1, y1, x2, y2) {
+      const dist = Math.hypot(x2 - x1, y2 - y1);
+      const steps = Math.ceil(dist * 6);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        if (isMapWall(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t) > 0) return false;
+      }
+      return true;
+    }
+
+    function pvpTriggerJump() {
+      if (!pvpState || !pvpState.running) return;
+      if (pvpState.player.z <= 0.01) {
+        pvpState.player.vz = 0.095;
+        playTone('click');
+      }
+    }
+
+    function pvpTriggerDash() {
+      if (!pvpState || !pvpState.running) return;
+      if (pvpState.player.dashCd <= 0) {
+        pvpState.player.dashTimer = 12;
+        pvpState.player.dashCd = 70;
+        playTone('laser');
+      }
+    }
+
+    function pvpTriggerReload() {
+      if (!pvpState || !pvpState.running) return;
+      const pl = pvpState.player;
+      if (pvpState.isKnife) {
+        if (pl.cd <= 0) {
+          pvpState.btnFire = true;
+          setTimeout(() => { if (pvpState) pvpState.btnFire = false; }, 120);
+        }
+      } else if (pl.reloadTimer <= 0 && pl.ammo < pl.maxAmmo) {
+        pl.reloadTimer = pvpState.weapon.reload;
+        playTone('click');
+      }
+    }
+
+    function pvpTriggerGrenade() {
+      if (!pvpState || !pvpState.running) return;
+      const pl = pvpState.player;
+      if (pl.nadeCd <= 0) {
+        pl.nadeCd = 240;
+        pvpState.grenades.push({
+          x: pl.x + Math.cos(pl.angle) * 0.3,
+          y: pl.y + Math.sin(pl.angle) * 0.3,
+          z: 0.15 + pl.z,
+          vx: Math.cos(pl.angle) * 0.16,
+          vy: Math.sin(pl.angle) * 0.16,
+          vz: 0.075,
+          timer: 55
+        });
+        playTone('click');
+      }
     }
 
     function startPvpMatch() {
       stopPvp();
+      setPvpFullscreen(true);
       const canvas = document.getElementById('pvp-canvas');
       const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width || 560;
-      canvas.height = rect.height || 360;
+      canvas.width = rect.width || 640;
+      canvas.height = rect.height || 420;
       const ctx = canvas.getContext('2d');
       document.getElementById('pvp-overlay').classList.add('hidden');
+      document.getElementById('pvp-touch-hud').classList.remove('hidden');
+
+      let diff = document.getElementById('pvp-diff-select')?.value || 'random';
+      if (diff === 'random') {
+        const pool = ['normal', 'hard', 'hell', 'nightmare'];
+        diff = pool[Math.floor(Math.random() * pool.length)];
+      }
+      const aiKnives = PVP_SHOP_ITEMS.filter(x => x.slot === 'knife');
+      const aiGuns = PVP_SHOP_ITEMS.filter(x => x.slot === 'gun');
+      const aiArmors = PVP_SHOP_ITEMS.filter(x => x.slot === 'armor');
+      const aiKnife = aiKnives[Math.floor(Math.random() * aiKnives.length)];
+      const aiGun = aiGuns[Math.floor(Math.random() * aiGuns.length)];
+      const aiArmor = aiArmors[Math.floor(Math.random() * aiArmors.length)];
+      const aiWep = pvpMode === 'knife' ? aiKnife : aiGun;
+
+      const baseDiff = {
+        normal:    { hpMul: 0.9, dmgMul: 0.65, aiSpeed: 0.028, rateMul: 1.3, aiBurst: 2, reward: 150, label: '🟢 普通特戰兵' },
+        hard:      { hpMul: 1.1, dmgMul: 0.85, aiSpeed: 0.036, rateMul: 1.0, aiBurst: 3, reward: 250, label: '🟡 擬真幽靈特工' },
+        hell:      { hpMul: 1.35, dmgMul: 1.0, aiSpeed: 0.044, rateMul: 0.8, aiBurst: 4, reward: 420, label: '🔴 地獄戰術指揮官' },
+        nightmare: { hpMul: 1.6, dmgMul: 1.15, aiSpeed: 0.052, rateMul: 0.65, aiBurst: 5, reward: 600, label: '🟣 極限暗影魔王' }
+      }[diff];
+      const diffCfg = {
+        aiHp: Math.round(aiArmor.hp * baseDiff.hpMul),
+        aiDmg: Math.max(8, Math.round(aiWep.dmg * baseDiff.dmgMul)),
+        aiSpeed: baseDiff.aiSpeed,
+        aiRate: Math.max(7, Math.round((aiWep.rate || aiWep.cd || 18) * baseDiff.rateMul)),
+        aiBurst: baseDiff.aiBurst,
+        reward: baseDiff.reward,
+        label: baseDiff.label,
+        aiEquipText: `${aiWep.name} + ${aiArmor.name}`,
+        aiColor: aiWep.color || '#fb7185'
+      };
+      showToast(`🎲 對手：${diffCfg.label}｜裝備：${diffCfg.aiEquipText} (HP ${diffCfg.aiHp})`, 'info');
 
       const knifeItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.knife) || PVP_SHOP_ITEMS[0];
-      const gunItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.gun) || PVP_SHOP_ITEMS[3];
-      const armorItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.armor) || PVP_SHOP_ITEMS[6];
+      const gunItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.gun) || PVP_SHOP_ITEMS[5];
+      const armorItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.armor) || PVP_SHOP_ITEMS[12];
 
-      const obstacles = pvpMode === 'gun' ? [
-        { x: canvas.width * 0.32, y: canvas.height * 0.25, w: 22, h: 90 },
-        { x: canvas.width * 0.65, y: canvas.height * 0.45, w: 22, h: 90 }
-      ] : [];
+      startPvp3DArena(canvas, ctx, pvpMode === 'knife', pvpMode === 'knife' ? knifeItem : gunItem, armorItem, diffCfg);
+    }
 
+    function startPvp3DArena(canvas, ctx, isKnife, weaponItem, armorItem, diffCfg) {
       pvpState = {
+        mode: isKnife ? 'knife3d' : 'gun3d',
+        isKnife,
+        weapon: weaponItem,
         running: true,
-        pointerActive: false,
-        pointerX: 70,
-        pointerY: canvas.height / 2,
-        player: { x: 70, y: canvas.height / 2, hp: armorItem.hp, maxHp: armorItem.hp, cd: 0, slashTimer: 0, angle: 0 },
-        ai: { x: canvas.width - 70, y: canvas.height / 2, hp: 140, maxHp: 140, cd: 0, slashTimer: 0, vy: 2.2 },
-        bullets: []
+        joyTouch: null,
+        aimTouch: null,
+        mouseFire: false,
+        btnFire: false,
+        moveDx: 0,
+        moveDy: 0,
+        player: {
+          x: 1.8, y: 1.8, z: 0, vz: 0, angle: 0.78,
+          hp: armorItem.hp, maxHp: armorItem.hp,
+          ammo: isKnife ? 1 : weaponItem.mag, maxAmmo: isKnife ? 1 : weaponItem.mag,
+          reloadTimer: 0, cd: 0, dashCd: 0, dashTimer: 0, nadeCd: 0,
+          recoil: 0, slashTimer: 0, hitFlash: 0, hitmarker: 0, critHit: false
+        },
+        ai: {
+          x: 12.2, y: 12.2,
+          hp: diffCfg.aiHp, maxHp: diffCfg.aiHp,
+          cd: 20, burstLeft: 0, reloadTimer: 0, ammo: 18,
+          strafeDir: 1, strafeTimer: 35, dashCd: 0, hitFlash: 0, muzzleFlash: 0, slashTimer: 0,
+          stateLabel: isKnife ? '近戰逼近' : '偵察索敵', lastSeenX: 1.8, lastSeenY: 1.8
+        },
+        bullets: [],
+        grenades: [],
+        particles: [],
+        tick: 0
       };
+
+      function moveEntity3D(ent, dx, dy, radius = 0.24) {
+        const phase = (ent === pvpState.player && isCheatActive());
+        const canPass = (wx, wy) => {
+          const v = isMapWall(wx, wy);
+          return phase ? (v !== 1) : (v === 0);
+        };
+        if (canPass(ent.x + dx + Math.sign(dx) * radius, ent.y) &&
+            canPass(ent.x + dx + Math.sign(dx) * radius, ent.y - radius * 0.7) &&
+            canPass(ent.x + dx + Math.sign(dx) * radius, ent.y + radius * 0.7)) {
+          ent.x += dx;
+        }
+        if (canPass(ent.x, ent.y + dy + Math.sign(dy) * radius) &&
+            canPass(ent.x - radius * 0.7, ent.y + dy + Math.sign(dy) * radius) &&
+            canPass(ent.x + radius * 0.7, ent.y + dy + Math.sign(dy) * radius)) {
+          ent.y += dy;
+        }
+      }
+
+      function spawn3DParticles(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 0.03 + Math.random() * 0.09;
+          pvpState.particles.push({
+            x, y, z: (Math.random() - 0.5) * 0.4,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vz: (Math.random() - 0.3) * 0.04,
+            life: 18 + Math.floor(Math.random() * 14), maxLife: 32, color
+          });
+        }
+      }
 
       function loop() {
         if (!pvpState || !pvpState.running) return;
+        pvpState.tick++;
         const w = canvas.width, h = canvas.height;
         const pl = pvpState.player, ai = pvpState.ai;
 
-        // Player Move
-        if (pvpState.pointerActive) {
-          pl.x += (pvpState.pointerX - pl.x) * 0.22;
-          pl.y += (pvpState.pointerY - pl.y) * 0.22;
-        } else {
-          if (keys['KeyW'] || keys['ArrowUp']) pl.y -= 4.2;
-          if (keys['KeyS'] || keys['ArrowDown']) pl.y += 4.2;
-          if (keys['KeyA'] || keys['ArrowLeft']) pl.x -= 4.2;
-          if (keys['KeyD'] || keys['ArrowRight']) pl.x += 4.2;
+        if (armorItem.regen > 0 && pl.hp > 0 && pl.hp < pl.maxHp) {
+          pl.hp = Math.min(pl.maxHp, pl.hp + armorItem.regen);
         }
-        pl.x = Math.max(20, Math.min(w - 20, pl.x));
-        pl.y = Math.max(20, Math.min(h - 20, pl.y));
-        pl.angle = Math.atan2(ai.y - pl.y, ai.x - pl.x);
-
-        if (pl.cd > 0) pl.cd--;
+        if (pl.hitFlash > 0) pl.hitFlash--;
+        if (pl.hitmarker > 0) pl.hitmarker--;
+        if (pl.recoil > 0) pl.recoil *= 0.75;
         if (pl.slashTimer > 0) pl.slashTimer--;
-        if (ai.cd > 0) ai.cd--;
+        if (pl.cd > 0) pl.cd--;
+        if (pl.dashCd > 0) pl.dashCd--;
+        if (pl.dashTimer > 0) pl.dashTimer--;
+        if (pl.nadeCd > 0) pl.nadeCd--;
+        if (ai.hitFlash > 0) ai.hitFlash--;
+        if (ai.muzzleFlash > 0) ai.muzzleFlash--;
         if (ai.slashTimer > 0) ai.slashTimer--;
+        if (ai.cd > 0) ai.cd--;
+        if (ai.dashCd > 0) ai.dashCd--;
 
-        // Player Attack
-        if ((pvpState.pointerActive || keys['Space']) && pl.cd <= 0) {
-          if (pvpMode === 'knife') {
-            pl.slashTimer = 10;
-            pl.cd = 18;
+        // Vertical Jump / Cheat Flight Physics (keep camera horizon natural)
+        if (isCheatActive()) {
+          const targetZ = keys['Space'] ? 0.28 : 0.12;
+          pl.z += (targetZ - pl.z) * 0.14;
+          pl.vz = 0;
+        } else if (pl.z > 0 || pl.vz !== 0) {
+          pl.z += pl.vz;
+          pl.vz -= 0.0085;
+          if (pl.z <= 0) { pl.z = 0; pl.vz = 0; }
+        }
+
+        // Keyboard actions
+        if (keys['Space']) pvpTriggerJump();
+        if (keys['ShiftLeft'] || keys['ShiftRight']) pvpTriggerDash();
+        if (keys['KeyR']) pvpTriggerReload();
+        if (keys['KeyG']) pvpTriggerGrenade();
+
+        if (!isKnife && pl.reloadTimer > 0) {
+          pl.reloadTimer--;
+          if (pl.reloadTimer === 0) pl.ammo = pl.maxAmmo;
+        }
+
+        const sens = state.sensitivity || 1.0;
+        if (keys['KeyQ'] || keys['ArrowLeft']) pl.angle -= 0.055 * sens;
+        if (keys['KeyE'] || keys['ArrowRight']) pl.angle += 0.055 * sens;
+
+        // Movement (WASD + Virtual Joystick)
+        const moveSpeed = (pl.dashTimer > 0 ? 0.095 : 0.044) * Math.min(1.6, Math.max(0.65, sens));
+        let fwd = 0, strafe = 0;
+        if (keys['KeyW'] || keys['ArrowUp']) fwd += 1;
+        if (keys['KeyS'] || keys['ArrowDown']) fwd -= 1;
+        if (keys['KeyA']) strafe -= 1;
+        if (keys['KeyD']) strafe += 1;
+        if (pvpState.joyTouch || Math.abs(pvpState.moveDx) > 0.05 || Math.abs(pvpState.moveDy) > 0.05) {
+          fwd -= pvpState.moveDy;
+          strafe += pvpState.moveDx;
+        }
+        const mag = Math.hypot(fwd, strafe);
+        if (mag > 0.05) {
+          const nf = fwd / Math.max(1, mag), ns = strafe / Math.max(1, mag);
+          const dx = (Math.cos(pl.angle) * nf - Math.sin(pl.angle) * ns) * moveSpeed;
+          const dy = (Math.sin(pl.angle) * nf + Math.cos(pl.angle) * ns) * moveSpeed;
+          moveEntity3D(pl, dx, dy);
+        }
+
+        // Player Attack (Gun Fire or 3D Knife Slash)
+        const wantsAttack = keys['KeyF'] || pvpState.mouseFire || pvpState.btnFire;
+        if (isKnife) {
+          if (wantsAttack && pl.cd <= 0) {
+            pl.cd = weaponItem.cd;
+            pl.slashTimer = 12;
+            pl.recoil = 10;
+            // Forward lunge on slash
+            moveEntity3D(pl, Math.cos(pl.angle) * 0.22, Math.sin(pl.angle) * 0.22);
             playTone('laser');
-            const reach = knifeItem.id === 'knife_katana' ? 68 : 54;
-            if (Math.hypot(ai.x - pl.x, ai.y - pl.y) <= reach) {
-              ai.hp -= knifeItem.dmg;
+            const distToAi = Math.hypot(ai.x - pl.x, ai.y - pl.y);
+            let relAng = Math.atan2(ai.y - pl.y, ai.x - pl.x) - pl.angle;
+            while (relAng > Math.PI) relAng -= Math.PI * 2;
+            while (relAng < -Math.PI) relAng += Math.PI * 2;
+            if (distToAi <= (isCheatActive() ? weaponItem.reach * 1.8 : weaponItem.reach) && (isCheatActive() || (Math.abs(relAng) < 0.85 && hasLineOfSight3D(pl.x, pl.y, ai.x, ai.y)))) {
+              const isCrit = Math.random() < weaponItem.crit;
+              const dmg = isCrit ? Math.round(weaponItem.dmg * 1.55) : weaponItem.dmg;
+              ai.hp -= dmg;
+              ai.hitFlash = 7;
+              pl.hitmarker = 10;
+              pl.critHit = isCrit;
+              spawn3DParticles(ai.x, ai.y, isCrit ? '#fbbf24' : weaponItem.color, 14);
+              playTone('boom');
+            }
+          }
+        } else {
+          if (wantsAttack && pl.cd <= 0 && pl.reloadTimer <= 0) {
+            if (pl.ammo <= 0) {
+              pl.reloadTimer = weaponItem.reload;
+              playTone('click');
+            } else {
+              pl.ammo--;
+              pl.cd = weaponItem.rate;
+              pl.recoil = 14;
+              playTone('laser');
+              for (let p = 0; p < weaponItem.pellets; p++) {
+                const ang = pl.angle + (Math.random() - 0.5) * weaponItem.spread;
+                pvpState.bullets.push({
+                  x: pl.x + Math.cos(pl.angle) * 0.25,
+                  y: pl.y + Math.sin(pl.angle) * 0.25,
+                  vx: Math.cos(ang) * weaponItem.speed,
+                  vy: Math.sin(ang) * weaponItem.speed,
+                  owner: 'player', dmg: weaponItem.dmg, splash: weaponItem.splash, color: weaponItem.color
+                });
+              }
+              if (pl.ammo === 0) pl.reloadTimer = weaponItem.reload;
+            }
+          }
+        }
+
+        // Update 3D Grenades
+        for (let i = pvpState.grenades.length - 1; i >= 0; i--) {
+          const g = pvpState.grenades[i];
+          g.timer--;
+          const nx = g.x + g.vx, ny = g.y + g.vy;
+          if (isMapWall(nx, g.y) > 0) g.vx *= -0.6; else g.x = nx;
+          if (isMapWall(g.x, ny) > 0) g.vy *= -0.6; else g.y = ny;
+          g.z += g.vz;
+          g.vz -= 0.006;
+          if (g.z < -0.25) { g.z = -0.25; g.vz *= -0.45; g.vx *= 0.8; g.vy *= 0.8; }
+          if (g.timer <= 0) {
+            spawn3DParticles(g.x, g.y, '#fb923c', 24);
+            playTone('boom');
+            const dAi = Math.hypot(ai.x - g.x, ai.y - g.y);
+            if (dAi < 2.2) {
+              const dmg = Math.round(55 * (1 - dAi / 2.6));
+              ai.hp -= dmg;
+              ai.hitFlash = 8;
+              pl.hitmarker = 12;
+              pl.critHit = true;
+            }
+            pvpState.grenades.splice(i, 1);
+          }
+        }
+
+        // ===== TACTICAL 3D AI (GUN & KNIFE) =====
+        const distToPl = Math.hypot(pl.x - ai.x, pl.y - ai.y);
+        const angleToPl = Math.atan2(pl.y - ai.y, pl.x - ai.x);
+        const canSee = hasLineOfSight3D(ai.x, ai.y, pl.x, pl.y);
+        if (canSee) { ai.lastSeenX = pl.x; ai.lastSeenY = pl.y; }
+
+        let aimDiff = Math.abs(((angleToPl + Math.PI - pl.angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+        const playerAimingAtAi = canSee && aimDiff < 0.16;
+
+        ai.strafeTimer--;
+        if (ai.strafeTimer <= 0) {
+          ai.strafeDir = Math.random() < 0.5 ? -1 : 1;
+          ai.strafeTimer = 22 + Math.floor(Math.random() * 30);
+        }
+
+        let aiMoveX = 0, aiMoveY = 0;
+        if (isKnife) {
+          if (canSee) {
+            if (ai.cd > 10) {
+              ai.stateLabel = '後撤拉打';
+              aiMoveX = -Math.cos(angleToPl) * diffCfg.aiSpeed * 0.85 + Math.cos(angleToPl + Math.PI / 2 * ai.strafeDir) * diffCfg.aiSpeed * 0.9;
+              aiMoveY = -Math.sin(angleToPl) * diffCfg.aiSpeed * 0.85 + Math.sin(angleToPl + Math.PI / 2 * ai.strafeDir) * diffCfg.aiSpeed * 0.9;
+            } else if (distToPl > 1.25) {
+              ai.stateLabel = playerAimingAtAi ? '閃避突進' : '近戰衝鋒';
+              const spdMult = distToPl < 3.0 ? 1.45 : 1.25;
+              aiMoveX = Math.cos(angleToPl) * diffCfg.aiSpeed * spdMult + Math.cos(angleToPl + Math.PI / 2 * ai.strafeDir) * diffCfg.aiSpeed * 0.65;
+              aiMoveY = Math.sin(angleToPl) * diffCfg.aiSpeed * spdMult + Math.sin(angleToPl + Math.PI / 2 * ai.strafeDir) * diffCfg.aiSpeed * 0.65;
+            }
+            if (distToPl <= 1.55 && ai.cd <= 0 && pl.z < 0.25 && !isCheatActive()) {
+              ai.slashTimer = 10;
+              ai.cd = Math.max(18, diffCfg.aiRate + 10);
+              const dmg = Math.max(1, Math.round((diffCfg.aiDmg + 4) * (1 - armorItem.dr)));
+              pl.hp -= dmg;
+              pl.hitFlash = 8;
               playTone('boom');
             }
           } else {
-            pl.cd = gunItem.rate;
-            playTone('laser');
-            pvpState.bullets.push({
-              x: pl.x, y: pl.y,
-              vx: Math.cos(pl.angle) * 8.5, vy: Math.sin(pl.angle) * 8.5,
-              owner: 'player', dmg: gunItem.dmg, color: gunItem.color
-            });
-          }
-        }
-
-        // AI Behavior
-        const dist = Math.hypot(pl.x - ai.x, pl.y - ai.y);
-        const aiAngle = Math.atan2(pl.y - ai.y, pl.x - ai.x);
-        if (pvpMode === 'knife') {
-          if (dist > 38) {
-            ai.x += Math.cos(aiAngle) * 2.5;
-            ai.y += Math.sin(aiAngle) * 2.5;
-          }
-          if (dist <= 54 && ai.cd <= 0) {
-            ai.slashTimer = 10;
-            ai.cd = 30;
-            pl.hp -= 16;
-            playTone('boom');
+            ai.stateLabel = '繞牆追擊';
+            const angLast = Math.atan2(ai.lastSeenY - ai.y, ai.lastSeenX - ai.x);
+            aiMoveX = Math.cos(angLast + ai.strafeDir * 0.45) * diffCfg.aiSpeed * 1.15;
+            aiMoveY = Math.sin(angLast + ai.strafeDir * 0.45) * diffCfg.aiSpeed * 1.15;
           }
         } else {
-          ai.y += ai.vy;
-          if (ai.y < 30 || ai.y > h - 30) ai.vy *= -1;
-          if (ai.cd <= 0) {
-            ai.cd = 32;
-            pvpState.bullets.push({
-              x: ai.x, y: ai.y,
-              vx: Math.cos(aiAngle) * 6.5, vy: Math.sin(aiAngle) * 6.5,
-              owner: 'ai', dmg: 14, color: '#f43f5e'
-            });
+          if (ai.reloadTimer > 0) {
+            ai.reloadTimer--;
+            ai.stateLabel = '掩體換彈中';
+            if (ai.reloadTimer === 0) ai.ammo = 18;
+          }
+          if (ai.reloadTimer > 0 || ai.hp < ai.maxHp * 0.32) {
+            ai.stateLabel = ai.reloadTimer > 0 ? '掩體換彈中' : '殘血撤退中';
+            const awayAng = angleToPl + Math.PI + ai.strafeDir * 0.55;
+            aiMoveX = Math.cos(awayAng) * diffCfg.aiSpeed * 1.1;
+            aiMoveY = Math.sin(awayAng) * diffCfg.aiSpeed * 1.1;
+          } else if (canSee) {
+            ai.stateLabel = playerAimingAtAi ? '閃避走位中' : '戰術壓制';
+            const dodgeMult = (playerAimingAtAi && ai.dashCd <= 0) ? 2.3 : 1.0;
+            if (playerAimingAtAi && ai.dashCd <= 0) { ai.strafeDir *= -1; ai.dashCd = 55; }
+            const perpAng = angleToPl + (Math.PI / 2) * ai.strafeDir;
+            aiMoveX += Math.cos(perpAng) * diffCfg.aiSpeed * dodgeMult;
+            aiMoveY += Math.sin(perpAng) * diffCfg.aiSpeed * dodgeMult;
+            if (distToPl > 5.5) {
+              aiMoveX += Math.cos(angleToPl) * diffCfg.aiSpeed * 0.55;
+              aiMoveY += Math.sin(angleToPl) * diffCfg.aiSpeed * 0.55;
+            } else if (distToPl < 2.6) {
+              aiMoveX -= Math.cos(angleToPl) * diffCfg.aiSpeed * 0.65;
+              aiMoveY -= Math.sin(angleToPl) * diffCfg.aiSpeed * 0.65;
+            }
+            if (ai.cd <= 0 && ai.ammo > 0) {
+              if (ai.burstLeft <= 0) ai.burstLeft = diffCfg.aiBurst;
+              ai.burstLeft--;
+              ai.ammo--;
+              ai.muzzleFlash = 6;
+              ai.cd = ai.burstLeft > 0 ? Math.max(4, Math.floor(diffCfg.aiRate * 0.55)) : diffCfg.aiRate * 2;
+              const spread = (Math.random() - 0.5) * 0.085;
+              pvpState.bullets.push({
+                x: ai.x, y: ai.y,
+                vx: Math.cos(angleToPl + spread) * 0.23, vy: Math.sin(angleToPl + spread) * 0.23,
+                owner: 'ai', dmg: diffCfg.aiDmg, splash: 0, color: '#fb7185'
+              });
+              if (ai.ammo <= 0) ai.reloadTimer = 55;
+            }
+          } else {
+            ai.stateLabel = '側翼包抄';
+            const angLast = Math.atan2(ai.lastSeenY - ai.y, ai.lastSeenX - ai.x);
+            aiMoveX = Math.cos(angLast + ai.strafeDir * 0.48) * diffCfg.aiSpeed * 1.1;
+            aiMoveY = Math.sin(angLast + ai.strafeDir * 0.48) * diffCfg.aiSpeed * 1.1;
           }
         }
+        const prevAx = ai.x, prevAy = ai.y;
+        moveEntity3D(ai, aiMoveX, aiMoveY);
+        if (Math.hypot(ai.x - prevAx, ai.y - prevAy) < diffCfg.aiSpeed * 0.2) ai.strafeDir *= -1;
 
-        // Bullets update & cover collision
+        // Update 3D Bullets
         for (let i = pvpState.bullets.length - 1; i >= 0; i--) {
           const b = pvpState.bullets[i];
+          if (b.owner === 'player' && isCheatActive()) {
+            const spd = Math.max(0.28, Math.hypot(b.vx, b.vy));
+            const hAng = Math.atan2(ai.y - b.y, ai.x - b.x);
+            b.vx = Math.cos(hAng) * spd;
+            b.vy = Math.sin(hAng) * spd;
+          }
           b.x += b.vx; b.y += b.vy;
-          if (b.x < 0 || b.x > w || b.y < 0 || b.y > h || obstacles.some(o => b.x > o.x && b.x < o.x + o.w && b.y > o.y && b.y < o.y + o.h)) {
+          const wallHit = isMapWall(b.x, b.y);
+          if ((b.owner === 'player' && isCheatActive()) ? (wallHit === 1) : (wallHit > 0)) {
+            spawn3DParticles(b.x, b.y, b.color, b.splash > 0 ? 20 : 6);
+            if (b.splash > 0 && b.owner === 'player') {
+              const dSplash = Math.hypot(ai.x - b.x, ai.y - b.y);
+              if (dSplash < b.splash) {
+                ai.hp -= Math.round(b.dmg * (1 - dSplash / (b.splash + 0.4)));
+                ai.hitFlash = 6; pl.hitmarker = 10; pl.critHit = true;
+                playTone('boom');
+              }
+            }
             pvpState.bullets.splice(i, 1);
             continue;
           }
-          if (b.owner === 'player' && Math.hypot(b.x - ai.x, b.y - ai.y) < 18) {
-            ai.hp -= b.dmg; playTone('boom'); pvpState.bullets.splice(i, 1);
-          } else if (b.owner === 'ai' && Math.hypot(b.x - pl.x, b.y - pl.y) < 18) {
-            pl.hp -= b.dmg; playTone('boom'); pvpState.bullets.splice(i, 1);
+          if (b.owner === 'player' && Math.hypot(ai.x - b.x, ai.y - b.y) < 0.38) {
+            ai.hp -= b.dmg; ai.hitFlash = 6; pl.hitmarker = 9; pl.critHit = b.dmg >= 40;
+            spawn3DParticles(b.x, b.y, '#fbbf24', 10);
+            playTone('coin');
+            pvpState.bullets.splice(i, 1);
+          } else if (b.owner === 'ai' && Math.hypot(pl.x - b.x, pl.y - b.y) < 0.34 && pl.z < 0.28 && !isCheatActive()) {
+            const dmg = Math.max(1, Math.round(b.dmg * (1 - armorItem.dr)));
+            pl.hp -= dmg; pl.hitFlash = 8;
+            playTone('boom');
+            pvpState.bullets.splice(i, 1);
           }
         }
 
-        // Draw
-        ctx.fillStyle = '#090d16';
-        ctx.fillRect(0, 0, w, h);
-
-        // Obstacles
-        ctx.fillStyle = '#334155';
-        obstacles.forEach(o => ctx.fillRect(o.x, o.y, o.w, o.h));
-
-        // Player
-        ctx.fillStyle = '#22d3ee';
-        ctx.beginPath(); ctx.arc(pl.x, pl.y, 16, 0, Math.PI * 2); ctx.fill();
-        if (pl.slashTimer > 0) {
-          ctx.strokeStyle = knifeItem.color; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.arc(pl.x, pl.y, 44, pl.angle - 0.8, pl.angle + 0.8); ctx.stroke();
+        // Update Particles
+        for (let i = pvpState.particles.length - 1; i >= 0; i--) {
+          const pt = pvpState.particles[i];
+          pt.x += pt.vx; pt.y += pt.vy; pt.z += pt.vz; pt.vz -= 0.003; pt.life--;
+          if (pt.life <= 0) pvpState.particles.splice(i, 1);
         }
 
-        // AI
-        ctx.fillStyle = '#f43f5e';
-        ctx.beginPath(); ctx.arc(ai.x, ai.y, 16, 0, Math.PI * 2); ctx.fill();
-        if (ai.slashTimer > 0) {
-          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.arc(ai.x, ai.y, 42, aiAngle - 0.8, aiAngle + 0.8); ctx.stroke();
+        // ===== 3D RAYCASTER RENDERER (TACTICAL GRID ARENA) =====
+        const horizon = h / 2 + pl.z * h * 0.48;
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+        skyGrad.addColorStop(0, '#94a3b8');
+        skyGrad.addColorStop(1, '#cbd5e1');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, Math.max(0, horizon));
+
+        const flrGrad = ctx.createLinearGradient(0, horizon, 0, h);
+        flrGrad.addColorStop(0, '#94a3b8');
+        flrGrad.addColorStop(1, '#e2e8f0');
+        ctx.fillStyle = flrGrad;
+        ctx.fillRect(0, Math.max(0, horizon), w, h - Math.max(0, horizon));
+
+        const FOV = Math.PI / 2.75;
+        const numRays = Math.min(180, Math.floor(w / 3));
+        const colW = w / numRays;
+        const zBuffer = new Array(numRays);
+
+        for (let r = 0; r < numRays; r++) {
+          const rayAngle = (pl.angle - FOV / 2) + (r / numRays) * FOV;
+          const sin = Math.sin(rayAngle), cos = Math.cos(rayAngle);
+          let dist = 0.05, hit = 0, hitX = pl.x, hitY = pl.y;
+          const plCellX = Math.floor(pl.x), plCellY = Math.floor(pl.y);
+          while (dist < 18) {
+            hitX = pl.x + cos * dist;
+            hitY = pl.y + sin * dist;
+            const wHit = isMapWall(hitX, hitY);
+            if (wHit > 0) {
+              if (isCheatActive() && wHit > 1 && Math.floor(hitX) === plCellX && Math.floor(hitY) === plCellY) {
+                dist += 0.06;
+                continue;
+              }
+              hit = wHit;
+              break;
+            }
+            dist += dist < 3 ? 0.03 : 0.06;
+          }
+          const corrDist = dist * Math.cos(rayAngle - pl.angle);
+          zBuffer[r] = corrDist;
+
+          if (hit > 0) {
+            const wallH = Math.min(h * 2.2, h / Math.max(0.15, corrDist));
+            const top = horizon - wallH / 2;
+            const shade = Math.max(0.32, 1 - corrDist / 16);
+            const fx = hitX - Math.floor(hitX), fy = hitY - Math.floor(hitY);
+            const isVerticalFace = Math.min(fx, 1 - fx) < Math.min(fy, 1 - fy);
+            const faceMul = isVerticalFace ? 1.0 : 0.82;
+            let rCol = 205, gCol = 213, bCol = 225;
+            if (hit === 2) { rCol = 168; gCol = 178; bCol = 196; }
+            if (hit === 3) { rCol = 125; gCol = 211; bCol = 252; }
+            const R = Math.floor(rCol * shade * faceMul);
+            const G = Math.floor(gCol * shade * faceMul);
+            const B = Math.floor(bCol * shade * faceMul);
+            ctx.fillStyle = `rgb(${R},${G},${B})`;
+            ctx.fillRect(r * colW, top, colW + 0.9, wallH);
+
+            // Grid seams on walls (Roblox tactical arena feel)
+            const texU = isVerticalFace ? fy : fx;
+            if (texU < 0.04 || texU > 0.96 || Math.abs(texU - 0.5) < 0.025) {
+              ctx.fillStyle = `rgba(71,85,105,${shade * 0.45})`;
+              ctx.fillRect(r * colW, top, colW + 0.9, wallH);
+            }
+            ctx.fillStyle = hit === 3 ? `rgba(14,165,233,${shade * 0.7})` : `rgba(100,116,139,${shade * 0.55})`;
+            ctx.fillRect(r * colW, top + wallH * 0.49, colW + 0.9, Math.max(1.5, wallH * 0.02));
+          }
         }
 
-        // Bullets
+        function project3D(wx, wy, wz = 0) {
+          const dx = wx - pl.x, dy = wy - pl.y;
+          const dist = Math.hypot(dx, dy);
+          let relAng = Math.atan2(dy, dx) - pl.angle;
+          while (relAng > Math.PI) relAng -= Math.PI * 2;
+          while (relAng < -Math.PI) relAng += Math.PI * 2;
+          const screenX = (0.5 + relAng / FOV) * w;
+          const perpDist = dist * Math.cos(relAng);
+          const screenY = horizon - (wz * h) / Math.max(0.2, perpDist);
+          return { screenX, screenY, dist, perpDist, inFov: Math.abs(relAng) < FOV * 0.72 && perpDist > 0.18 };
+        }
+
+        // Draw 3D AI Character
+        const aiProj = project3D(ai.x, ai.y);
+        if (aiProj.inFov) {
+          const sprH = Math.min(h * 1.4, h / aiProj.perpDist);
+          const sprW = sprH * 0.54;
+          const sprX = aiProj.screenX - sprW / 2;
+          const sprY = horizon - sprH / 2;
+          const centerCol = Math.floor((aiProj.screenX / w) * numRays);
+          const visible = (centerCol >= 0 && centerCol < numRays && aiProj.perpDist < zBuffer[centerCol] + 0.25) || canSee;
+          if (visible) {
+            const flash = ai.hitFlash > 0;
+            ctx.fillStyle = flash ? '#ffffff' : '#334155';
+            ctx.fillRect(sprX + sprW * 0.22, sprY + sprH * 0.62, sprW * 0.22, sprH * 0.36);
+            ctx.fillRect(sprX + sprW * 0.56, sprY + sprH * 0.62, sprW * 0.22, sprH * 0.36);
+            ctx.fillStyle = flash ? '#fde047' : '#e11d48';
+            ctx.fillRect(sprX + sprW * 0.14, sprY + sprH * 0.28, sprW * 0.72, sprH * 0.36);
+            ctx.fillStyle = flash ? '#ffffff' : '#1e293b';
+            ctx.fillRect(sprX + sprW * 0.26, sprY + sprH * 0.06, sprW * 0.48, sprH * 0.22);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(sprX + sprW * 0.31, sprY + sprH * 0.13, sprW * 0.38, sprH * 0.06);
+            // Weapon in AI hand
+            if (isKnife) {
+              ctx.fillStyle = ai.slashTimer > 0 ? '#fde047' : '#cbd5e1';
+              ctx.save();
+              ctx.translate(sprX + sprW * 0.78, sprY + sprH * 0.42);
+              ctx.rotate(ai.slashTimer > 0 ? -1.1 : -0.35);
+              ctx.fillRect(0, -sprH * 0.24, sprW * 0.12, sprH * 0.26);
+              ctx.restore();
+            } else {
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(sprX + sprW * 0.68, sprY + sprH * 0.36, sprW * 0.36, sprH * 0.08);
+              if (ai.muzzleFlash > 0) {
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(sprX + sprW * 1.05, sprY + sprH * 0.40, sprW * 0.18, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+            const barW = Math.max(46, sprW * 1.15);
+            const barX = aiProj.screenX - barW / 2;
+            const barY = Math.max(36, sprY - 18);
+            ctx.fillStyle = 'rgba(15,23,42,0.85)';
+            ctx.fillRect(barX, barY, barW, 6);
+            ctx.fillStyle = '#f43f5e';
+            ctx.fillRect(barX, barY, barW * Math.max(0, ai.hp / ai.maxHp), 6);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(ai.stateLabel, aiProj.screenX, barY - 4);
+          }
+        }
+
+        // Draw 3D Bullets, Grenades & Particles
         pvpState.bullets.forEach(b => {
-          ctx.fillStyle = b.color;
-          ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill();
+          const bp = project3D(b.x, b.y);
+          if (!bp.inFov) return;
+          const col = Math.floor((bp.screenX / w) * numRays);
+          if (col >= 0 && col < numRays && bp.perpDist < zBuffer[col]) {
+            const rad = Math.max(2.5, Math.min(13, (h * 0.038) / bp.perpDist));
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.arc(bp.screenX, horizon + h * 0.02 / bp.perpDist, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        pvpState.grenades.forEach(g => {
+          const gp = project3D(g.x, g.y, g.z);
+          if (!gp.inFov) return;
+          const col = Math.floor((gp.screenX / w) * numRays);
+          if (col >= 0 && col < numRays && gp.perpDist < zBuffer[col]) {
+            const rad = Math.max(4, Math.min(16, (h * 0.055) / gp.perpDist));
+            ctx.fillStyle = '#0f766e';
+            ctx.beginPath(); ctx.arc(gp.screenX, gp.screenY, rad, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+        });
+        pvpState.particles.forEach(pt => {
+          const pp = project3D(pt.x, pt.y, pt.z);
+          if (!pp.inFov) return;
+          const col = Math.floor((pp.screenX / w) * numRays);
+          if (col >= 0 && col < numRays && pp.perpDist < zBuffer[col]) {
+            const rad = Math.max(2, Math.min(8, (h * 0.025) / pp.perpDist));
+            ctx.globalAlpha = pt.life / pt.maxLife;
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(pp.screenX - rad / 2, pp.screenY, rad, rad);
+            ctx.globalAlpha = 1;
+          }
         });
 
+        // First-Person Blocky Hands + Equipped Weapon (Roblox FPS style)
+        const bob = Math.sin(pvpState.tick * 0.2) * (mag > 0.05 ? 5 : 1.5);
+        const rOff = pl.recoil * 1.4;
+        const reloadDip = (!isKnife && pl.reloadTimer > 0) ? Math.sin((pl.reloadTimer / weaponItem.reload) * Math.PI) * 55 : 0;
+        ctx.save();
+        // Left yellow hand
+        ctx.fillStyle = '#facc15';
+        ctx.save();
+        ctx.translate(w * 0.34, h * 0.88 + bob);
+        ctx.rotate(-0.32);
+        ctx.fillRect(-16, -65, 34, 95);
+        ctx.restore();
+
+        if (isKnife) {
+          const swingProg = pl.slashTimer > 0 ? Math.sin((pl.slashTimer / 12) * Math.PI) : 0;
+          ctx.translate(w * 0.62 - swingProg * 95, h * 0.78 + bob - swingProg * 35);
+          ctx.rotate(-0.35 - swingProg * 1.15);
+          // Right yellow hand
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(-10, 12, 34, 90);
+          // 3D Blade
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(-4, -12, 16, 28);
+          ctx.fillStyle = weaponItem.color;
+          ctx.beginPath();
+          ctx.moveTo(-4, -12);
+          ctx.lineTo(14, -12);
+          ctx.lineTo(18, -110);
+          ctx.lineTo(2, -128);
+          ctx.closePath();
+          ctx.fill();
+          if (pl.slashTimer > 0) {
+            ctx.strokeStyle = weaponItem.color;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(-45, -45, 75, -1.2, 0.4);
+            ctx.stroke();
+          }
+        } else {
+          const gx = w * 0.58 + rOff * 0.4;
+          const gy = h * 0.70 + bob + rOff + reloadDip;
+          // Right yellow hand
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(gx + 16, gy + 24, 34, 90);
+          // Gun body
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(gx - 10, gy + 8, 92, 26);
+          ctx.fillStyle = weaponItem.color;
+          ctx.fillRect(gx - 34, gy + 2, 95, 14);
+          if (pl.recoil > 8) {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath(); ctx.arc(gx - 40, gy + 9, 15, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // Center Purple Diamond Crosshair (Screenshot Style)
+        const cx = w / 2, cy = h / 2;
+        const spreadGap = 9 + pl.recoil * 0.6;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = pl.hitmarker > 0 ? (pl.critHit ? '#fbbf24' : '#f43f5e') : '#d946ef';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(-spreadGap, -spreadGap, spreadGap * 2, spreadGap * 2);
+        ctx.restore();
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath(); ctx.arc(cx, cy, 2, 0, Math.PI * 2); ctx.fill();
+
+        if (pl.hitFlash > 0) {
+          ctx.fillStyle = `rgba(244,63,94,${pl.hitFlash * 0.04})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Top-left Mini Radar
+        const rSize = 74, cellPx = rSize / PVP_MAP_3D.length;
+        ctx.fillStyle = 'rgba(15,23,42,0.72)';
+        ctx.fillRect(8, 8, rSize, rSize);
+        for (let my = 0; my < PVP_MAP_3D.length; my++) {
+          for (let mx = 0; mx < PVP_MAP_3D[0].length; mx++) {
+            if (PVP_MAP_3D[my][mx] > 0) {
+              ctx.fillStyle = PVP_MAP_3D[my][mx] === 3 ? '#0ea5e9' : '#64748b';
+              ctx.fillRect(8 + mx * cellPx, 8 + my * cellPx, cellPx, cellPx);
+            }
+          }
+        }
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath(); ctx.arc(8 + pl.x * cellPx, 8 + pl.y * cellPx, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath(); ctx.arc(8 + ai.x * cellPx, 8 + ai.y * cellPx, 3, 0, Math.PI * 2); ctx.fill();
+
+        // Update On-Screen HUD Elements
+        const secs = Math.floor(pvpState.tick / 60);
+        document.getElementById('pvp-hud-pl-hp').textContent = Math.max(0, Math.round(pl.hp));
+        document.getElementById('pvp-hud-ai-hp').textContent = Math.max(0, Math.round(ai.hp));
+        document.getElementById('pvp-hud-timer').textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+        document.getElementById('pvp-hud-weapon').textContent = weaponItem.name;
+        document.getElementById('pvp-hud-ammo').textContent = isKnife ? '近戰刃' : (pl.reloadTimer > 0 ? '換彈中' : `${pl.ammo} / ${pl.maxAmmo}`);
+        document.getElementById('pvp-hud-nade').textContent = pl.nadeCd > 0 ? `${Math.ceil(pl.nadeCd / 60)}s` : '就緒';
+        const hpPct = Math.max(0, Math.min(100, (pl.hp / pl.maxHp) * 100));
+        document.getElementById('pvp-hp-bar').style.width = `${hpPct}%`;
+        document.getElementById('pvp-hp-text').textContent = `${Math.max(0, Math.round(pl.hp))} ♥`;
+
         document.getElementById('stage-hud').innerHTML = `
-          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">我方 HP：${Math.max(0, pl.hp)}/${pl.maxHp}</span>
-          <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30">AI HP：${Math.max(0, ai.hp)}/${ai.maxHp}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">我方 HP：${Math.max(0, Math.round(pl.hp))}/${pl.maxHp}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30">${diffCfg.label} HP：${Math.max(0, Math.round(ai.hp))}/${ai.maxHp}</span>
         `;
+
+        if (state.showHitboxes) {
+          const dxAi = ai.x - pl.x, dyAi = ai.y - pl.y;
+          const distAi = Math.hypot(dxAi, dyAi);
+          let relAng = Math.atan2(dyAi, dxAi) - pl.angle;
+          while (relAng < -Math.PI) relAng += Math.PI * 2;
+          while (relAng > Math.PI) relAng -= Math.PI * 2;
+          const fov = Math.PI / 3;
+          if (Math.abs(relAng) < fov * 0.7 && distAi > 0.2) {
+            const sx = (0.5 + relAng / fov) * w;
+            const boxH = Math.min(h * 0.85, (h * 0.9) / distAi);
+            const boxW = boxH * 0.52;
+            const sy = h / 2 - boxH * 0.45;
+            ctx.save();
+            ctx.strokeStyle = '#22c55e';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 3]);
+            ctx.strokeRect(sx - boxW / 2, sy, boxW, boxH);
+            ctx.fillStyle = '#22c55e';
+            ctx.font = 'bold 11px monospace';
+            ctx.fillText(`AI HITBOX (${distAi.toFixed(1)}m)`, sx - boxW / 2, sy - 6);
+            ctx.restore();
+          }
+        }
 
         if (pl.hp <= 0 || ai.hp <= 0) {
           pvpState.running = false;
+          document.getElementById('pvp-touch-hud').classList.add('hidden');
           const win = ai.hp <= 0;
           if (win) {
             state.pvpWins += 1;
-            state.points += 150;
+            state.points += diffCfg.reward;
             playTone('coin');
             updateHUD();
-            document.getElementById('pvp-over-title').textContent = '🏆 PVP 勝利！';
-            document.getElementById('pvp-over-desc').textContent = '成功擊敗 AI 對手！獲得 +150 積分獎勵！';
+            document.getElementById('pvp-over-title').textContent = isKnife ? '🏆 3D 刀戰勝利！' : '🏆 3D 槍戰勝利！';
+            document.getElementById('pvp-over-desc').textContent = `成功擊敗「${diffCfg.label}」！獲得 +${diffCfg.reward} 積分獎勵！`;
           } else {
             playTone('wrong');
-            document.getElementById('pvp-over-title').textContent = '💀 戰敗了！';
-            document.getElementById('pvp-over-desc').textContent = '試著在右側購買更強的武器與護甲後再次挑戰！';
+            document.getElementById('pvp-over-title').textContent = '💀 陣亡了！';
+            document.getElementById('pvp-over-desc').textContent = 'AI 的走位與反應很強！試著善用跳躍、衝刺、手榴彈與右側裝備再挑戰！';
           }
           document.getElementById('pvp-overlay').classList.remove('hidden');
           return;
@@ -2445,18 +3620,388 @@
       pvpRAF = requestAnimationFrame(loop);
     }
 
-    // ==================== GAME 10: NEON PARKOUR ====================
+    // ==================== GAME 9B/9C: 2D CLASSIC KNIFE & GUN PVP ====================
+    let pvp2dRAF = null;
+    let pvp2dMode = 'knife';
+    let pvp2dState = null;
+
+    function stopPvp2d() {
+      if (pvp2dRAF) { cancelAnimationFrame(pvp2dRAF); pvp2dRAF = null; }
+      const hud = document.getElementById('pvp2d-touch-hud');
+      if (hud) hud.classList.add('hidden');
+    }
+
+    function startPvp2dGame(mode) {
+      stopPvp2d();
+      pvp2dMode = mode;
+      const isKnife = mode === 'knife';
+      const canvas = document.getElementById('pvp2d-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(540, rect.width || 720);
+      canvas.height = Math.max(360, rect.height || 410);
+      const ctx = canvas.getContext('2d');
+      document.getElementById('pvp2d-overlay').classList.add('hidden');
+      document.getElementById('pvp2d-touch-hud').classList.remove('hidden');
+
+      const knifeItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.knife) || PVP_SHOP_ITEMS[0];
+      const gunItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.gun) || PVP_SHOP_ITEMS[5];
+      const armorItem = PVP_SHOP_ITEMS.find(x => x.id === state.pvpEquipped.armor) || PVP_SHOP_ITEMS[12];
+      const weapon = isKnife ? knifeItem : gunItem;
+      document.getElementById('pvp2d-equip-badge').textContent = `${weapon.name} ｜ ${armorItem.name}`;
+      document.getElementById('pvp2d-btn-reload').classList.toggle('hidden', isKnife);
+
+      const aiKnives2d = PVP_SHOP_ITEMS.filter(x => x.slot === 'knife');
+      const aiGuns2d = PVP_SHOP_ITEMS.filter(x => x.slot === 'gun');
+      const aiArmors2d = PVP_SHOP_ITEMS.filter(x => x.slot === 'armor');
+      const aiWep2d = isKnife
+        ? aiKnives2d[Math.floor(Math.random() * aiKnives2d.length)]
+        : aiGuns2d[Math.floor(Math.random() * aiGuns2d.length)];
+      const aiArmor2d = aiArmors2d[Math.floor(Math.random() * aiArmors2d.length)];
+
+      const diffVal = document.getElementById('pvp2d-diff-select')?.value || 'normal';
+      const aiCfg = diffVal === 'hard'
+        ? { hp: Math.round(aiArmor2d.hp * 1.15), spd: 2.1, cdMul: 0.85, dmg: Math.round(aiWep2d.dmg * 0.75), color: aiWep2d.color || '#fb7185', equipName: `${aiWep2d.name}+${aiArmor2d.name}`, reward: 85, label: '困難 AI' }
+        : diffVal === 'easy'
+          ? { hp: Math.round(aiArmor2d.hp * 0.8), spd: 1.4, cdMul: 1.35, dmg: Math.round(aiWep2d.dmg * 0.5), color: aiWep2d.color || '#fb7185', equipName: `${aiWep2d.name}+${aiArmor2d.name}`, reward: 55, label: '簡單 AI' }
+          : { hp: aiArmor2d.hp, spd: 1.75, cdMul: 1.0, dmg: Math.round(aiWep2d.dmg * 0.65), color: aiWep2d.color || '#fb7185', equipName: `${aiWep2d.name}+${aiArmor2d.name}`, reward: 70, label: '普通 AI' };
+      showToast(`🎲 對手隨機裝備：${aiCfg.equipName} (HP ${aiCfg.hp})`, 'info');
+
+      const w = canvas.width, h = canvas.height;
+      const pillars = [
+        { x: w * 0.28, y: h * 0.28, w: 54, h: 54 },
+        { x: w * 0.72 - 54, y: h * 0.28, w: 54, h: 54 },
+        { x: w * 0.28, y: h * 0.72 - 54, w: 54, h: 54 },
+        { x: w * 0.72 - 54, y: h * 0.72 - 54, w: 54, h: 54 },
+        { x: w * 0.5 - 32, y: h * 0.5 - 32, w: 64, h: 64 }
+      ];
+
+      pvp2dState = {
+        running: true,
+        isKnife,
+        weapon,
+        armor: armorItem,
+        aiCfg,
+        tick: 0,
+        pillars,
+        mouseX: w * 0.75,
+        mouseY: h * 0.5,
+        mouseDown: false,
+        btnFire: false,
+        joyDx: 0,
+        joyDy: 0,
+        pl: {
+          x: 70, y: h / 2, r: 16, angle: 0,
+          hp: armorItem.hp, maxHp: armorItem.hp,
+          cd: 0, dashCd: 0, dashTimer: 0, slashAnim: 0,
+          ammo: isKnife ? 99 : weapon.mag, maxAmmo: isKnife ? 99 : weapon.mag, reloadTimer: 0
+        },
+        ai: {
+          x: w - 70, y: h / 2, r: 16, angle: Math.PI,
+          hp: aiCfg.hp, maxHp: aiCfg.hp,
+          cd: 25, dashCd: 0, dashTimer: 0, slashAnim: 0, strafeDir: 1, strafeTimer: 40
+        },
+        bullets: [],
+        particles: []
+      };
+
+      function hitsPillar(x, y, rad) {
+        if (x < rad + 6 || x > w - rad - 6 || y < rad + 6 || y > h - rad - 6) return true;
+        for (const p of pillars) {
+          const cx = Math.max(p.x, Math.min(x, p.x + p.w));
+          const cy = Math.max(p.y, Math.min(y, p.y + p.h));
+          if (Math.hypot(x - cx, y - cy) < rad) return true;
+        }
+        return false;
+      }
+
+      function spawnSparks(x, y, color, count = 8) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 1.5 + Math.random() * 3.5;
+          pvp2dState.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 16, color });
+        }
+      }
+
+      function loop() {
+        if (!pvp2dState || !pvp2dState.running) return;
+        pvp2dState.tick++;
+        const st = pvp2dState;
+        const pl = st.pl, ai = st.ai;
+
+        if (st.armor.regen > 0 && pl.hp > 0 && pl.hp < pl.maxHp && st.tick % 30 === 0) {
+          pl.hp = Math.min(pl.maxHp, pl.hp + st.armor.regen * 10);
+        }
+
+        // Player Movement
+        let dx = st.joyDx, dy = st.joyDy;
+        if (keys['KeyW'] || keys['ArrowUp']) dy -= 1;
+        if (keys['KeyS'] || keys['ArrowDown']) dy += 1;
+        if (keys['KeyA'] || keys['ArrowLeft']) dx -= 1;
+        if (keys['KeyD'] || keys['ArrowRight']) dx += 1;
+        const mag = Math.hypot(dx, dy);
+        if (pl.dashCd > 0) pl.dashCd--;
+        if (pl.dashTimer > 0) pl.dashTimer--;
+        if ((keys['ShiftLeft'] || keys['ShiftRight']) && pl.dashCd <= 0) {
+          pl.dashTimer = 10; pl.dashCd = 75; playTone('laser');
+        }
+        if (mag > 0.05) {
+          const spd = pl.dashTimer > 0 ? 4.8 : 2.1;
+          const nx = pl.x + (dx / mag) * spd;
+          const ny = pl.y + (dy / mag) * spd;
+          if (!hitsPillar(nx, pl.y, pl.r)) pl.x = nx;
+          if (!hitsPillar(pl.x, ny, pl.r)) pl.y = ny;
+        }
+
+        // Aim: desktop mouse or auto-aim toward AI on touch
+        if (Math.abs(st.joyDx) > 0.05 || Math.abs(st.joyDy) > 0.05 || st.btnFire) {
+          pl.angle = Math.atan2(ai.y - pl.y, ai.x - pl.x);
+        } else {
+          pl.angle = Math.atan2(st.mouseY - pl.y, st.mouseX - pl.x);
+        }
+
+        if (pl.cd > 0) pl.cd--;
+        if (pl.slashAnim > 0) pl.slashAnim--;
+        if (!isKnife && pl.reloadTimer > 0) {
+          pl.reloadTimer--;
+          if (pl.reloadTimer === 0) pl.ammo = pl.maxAmmo;
+        }
+        if (!isKnife && keys['KeyR'] && pl.reloadTimer <= 0 && pl.ammo < pl.maxAmmo) {
+          pl.reloadTimer = weapon.reload; playTone('click');
+        }
+
+        const wantsAttack = st.mouseDown || st.btnFire || keys['Space'] || keys['KeyF'];
+        if (wantsAttack && pl.cd <= 0) {
+          if (isKnife) {
+            pl.cd = weapon.cd;
+            pl.slashAnim = 10;
+            playTone('laser');
+            const dist = Math.hypot(ai.x - pl.x, ai.y - pl.y);
+            const reachPx = weapon.reach * 42;
+            const angToAi = Math.atan2(ai.y - pl.y, ai.x - pl.x);
+            let diff = Math.abs(angToAi - pl.angle);
+            if (diff > Math.PI) diff = Math.PI * 2 - diff;
+            if (dist <= reachPx && diff < 1.15) {
+              const crit = Math.random() < (weapon.crit || 0.15);
+              const dmg = Math.round(weapon.dmg * (crit ? 1.6 : 1));
+              ai.hp -= dmg;
+              spawnSparks(ai.x, ai.y, crit ? '#fbbf24' : '#f43f5e', 12);
+              playTone('coin');
+            }
+          } else if (pl.reloadTimer <= 0) {
+            if (pl.ammo <= 0) {
+              pl.reloadTimer = weapon.reload; playTone('click');
+            } else {
+              pl.cd = weapon.rate;
+              pl.ammo--;
+              playTone('laser');
+              const pellets = weapon.pellets || 1;
+              for (let p = 0; p < pellets; p++) {
+                const a = pl.angle + (Math.random() - 0.5) * (weapon.spread || 0.03) * 2;
+                const bSpd = (weapon.speed || 0.28) * 26;
+                st.bullets.push({
+                  owner: 'pl', x: pl.x + Math.cos(pl.angle) * 18, y: pl.y + Math.sin(pl.angle) * 18,
+                  vx: Math.cos(a) * bSpd, vy: Math.sin(a) * bSpd,
+                  dmg: weapon.dmg, splash: (weapon.splash || 0) * 38, color: weapon.color || '#38bdf8'
+                });
+              }
+              if (pl.ammo === 0) pl.reloadTimer = weapon.reload;
+            }
+          }
+        }
+
+        // AI Logic
+        ai.strafeTimer--;
+        if (ai.strafeTimer <= 0) { ai.strafeDir *= -1; ai.strafeTimer = 35 + Math.floor(Math.random() * 45); }
+        const toPlAngle = Math.atan2(pl.y - ai.y, pl.x - ai.x);
+        ai.angle = toPlAngle;
+        const distAi = Math.hypot(pl.x - ai.x, pl.y - ai.y);
+        let aDx = 0, aDy = 0;
+        if (isKnife) {
+          const approach = distAi > 54 ? 1 : (distAi < 38 ? -0.6 : 0.2);
+          aDx = Math.cos(toPlAngle) * approach - Math.sin(toPlAngle) * ai.strafeDir * 0.6;
+          aDy = Math.sin(toPlAngle) * approach + Math.cos(toPlAngle) * ai.strafeDir * 0.6;
+        } else {
+          const keep = distAi > 250 ? 0.7 : (distAi < 130 ? -0.8 : 0.1);
+          aDx = Math.cos(toPlAngle) * keep - Math.sin(toPlAngle) * ai.strafeDir * 0.9;
+          aDy = Math.sin(toPlAngle) * keep + Math.cos(toPlAngle) * ai.strafeDir * 0.9;
+        }
+        const aMag = Math.hypot(aDx, aDy) || 1;
+        const anx = ai.x + (aDx / aMag) * aiCfg.spd;
+        const any = ai.y + (aDy / aMag) * aiCfg.spd;
+        if (!hitsPillar(anx, ai.y, ai.r)) ai.x = anx;
+        if (!hitsPillar(ai.x, any, ai.r)) ai.y = any;
+
+        if (ai.cd > 0) ai.cd--;
+        if (ai.slashAnim > 0) ai.slashAnim--;
+        if (ai.cd <= 0) {
+          if (isKnife && distAi < 68) {
+            ai.cd = Math.round(28 * aiCfg.cdMul);
+            ai.slashAnim = 10;
+            const dmg = Math.max(4, Math.round(aiCfg.dmg * (1 - (st.armor.dr || 0))));
+            pl.hp -= dmg;
+            spawnSparks(pl.x, pl.y, '#fb7185', 8);
+            playTone('wrong');
+          } else if (!isKnife) {
+            ai.cd = Math.round(30 * aiCfg.cdMul);
+            const a = toPlAngle + (Math.random() - 0.5) * 0.14;
+            st.bullets.push({
+              owner: 'ai', x: ai.x + Math.cos(a) * 18, y: ai.y + Math.sin(a) * 18,
+              vx: Math.cos(a) * 6.5, vy: Math.sin(a) * 6.5,
+              dmg: Math.max(4, Math.round(aiCfg.dmg * (1 - (st.armor.dr || 0)))), splash: 0, color: aiCfg.color
+            });
+          }
+        }
+
+        // Bullets
+        for (let i = st.bullets.length - 1; i >= 0; i--) {
+          const b = st.bullets[i];
+          b.x += b.vx; b.y += b.vy;
+          if (hitsPillar(b.x, b.y, 4)) {
+            spawnSparks(b.x, b.y, b.color, 5);
+            st.bullets.splice(i, 1);
+            continue;
+          }
+          if (b.owner === 'pl' && Math.hypot(b.x - ai.x, b.y - ai.y) < ai.r + 5) {
+            ai.hp -= b.dmg;
+            spawnSparks(b.x, b.y, b.color, 10);
+            playTone('coin');
+            st.bullets.splice(i, 1);
+          } else if (b.owner === 'ai' && Math.hypot(b.x - pl.x, b.y - pl.y) < pl.r + 5) {
+            pl.hp -= b.dmg;
+            spawnSparks(b.x, b.y, '#fb7185', 8);
+            playTone('wrong');
+            st.bullets.splice(i, 1);
+          }
+        }
+
+        for (let i = st.particles.length - 1; i >= 0; i--) {
+          const pt = st.particles[i];
+          pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+          if (pt.life <= 0) st.particles.splice(i, 1);
+        }
+
+        // Render 2D Arena
+        ctx.fillStyle = '#030712';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+        for (let gy = 0; gy < h; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+        // Pillars
+        pillars.forEach(p => {
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(p.x, p.y, p.w, p.h);
+        });
+
+        // Draw Player & AI
+        function drawFighter(f, bodyColor, label) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.angle);
+          if (f.slashAnim > 0) {
+            ctx.strokeStyle = bodyColor;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(0, 0, 44, -0.8, 0.8);
+            ctx.stroke();
+          }
+          ctx.fillStyle = bodyColor;
+          ctx.beginPath();
+          ctx.arc(0, 0, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(8, -3, isKnife ? 22 : 18, 6);
+          ctx.restore();
+          // HP bar above fighter
+          const bw = 40;
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(f.x - bw / 2, f.y - 28, bw, 5);
+          ctx.fillStyle = bodyColor;
+          ctx.fillRect(f.x - bw / 2, f.y - 28, bw * Math.max(0, f.hp / f.maxHp), 5);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, f.x, f.y - 32);
+        }
+
+        drawFighter(pl, '#22d3ee', '你');
+        drawFighter(ai, '#f43f5e', aiCfg.label);
+
+        st.bullets.forEach(b => {
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        st.particles.forEach(pt => {
+          ctx.fillStyle = pt.color;
+          ctx.globalAlpha = pt.life / 16;
+          ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+        });
+        ctx.globalAlpha = 1;
+
+        document.getElementById('stage-hud').innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">你 HP：${Math.max(0, Math.round(pl.hp))}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30">AI HP：${Math.max(0, Math.round(ai.hp))}</span>
+          ${!isKnife ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30">彈藥：${pl.reloadTimer > 0 ? '換彈中' : pl.ammo + '/' + pl.maxAmmo}</span>` : ''}
+        `;
+
+        if (pl.hp <= 0 || ai.hp <= 0) {
+          st.running = false;
+          document.getElementById('pvp2d-touch-hud').classList.add('hidden');
+          const win = ai.hp <= 0;
+          if (win) {
+            if (isKnife) state.pvp2dKnifeWins = (state.pvp2dKnifeWins || 0) + 1;
+            else state.pvp2dGunWins = (state.pvp2dGunWins || 0) + 1;
+            state.points += aiCfg.reward;
+            playTone('coin');
+            updateHUD();
+            document.getElementById('pvp2d-over-title').textContent = isKnife ? '🏆 2D 刀戰勝利！' : '🏆 2D 槍戰勝利！';
+            document.getElementById('pvp2d-over-desc').textContent = `擊敗 ${aiCfg.label}！獲得 +${aiCfg.reward} 積分獎勵！`;
+          } else {
+            playTone('wrong');
+            document.getElementById('pvp2d-over-title').textContent = '💀 戰敗了！';
+            document.getElementById('pvp2d-over-desc').textContent = '試著繞著掩體走位或強化裝備再來挑戰！';
+          }
+          document.getElementById('pvp2d-overlay').classList.remove('hidden');
+          return;
+        }
+        pvp2dRAF = requestAnimationFrame(loop);
+      }
+      pvp2dRAF = requestAnimationFrame(loop);
+    }
+
+    // ==================== GAME 10: PARKOUR SPIRAL (螺旋高塔跑酷) ====================
     let parkourRAF = null;
     let parkourState = null;
 
-    function stopParkour() { if (parkourRAF) { cancelAnimationFrame(parkourRAF); parkourRAF = null; } }
+    function stopParkour() {
+      if (parkourRAF) { cancelAnimationFrame(parkourRAF); parkourRAF = null; }
+      const hud = document.getElementById('parkour-touch-hud');
+      if (hud) hud.classList.add('hidden');
+    }
 
     function jumpParkour() {
       if (!parkourState || !parkourState.running) return;
-      if (parkourState.jumps < 2) {
-        parkourState.vy = -10.5;
+      if (isCheatActive() || parkourState.jumps < 2) {
+        parkourState.vy = parkourState.jumps === 0 ? 11.2 : 10.0;
         parkourState.jumps++;
+        parkourState.grounded = false;
         playTone('click');
+      }
+    }
+
+    function dashParkour() {
+      if (!parkourState || !parkourState.running) return;
+      if (parkourState.dashCd <= 0) {
+        parkourState.dashTimer = 14;
+        parkourState.dashCd = isCheatActive() ? 10 : 85;
+        parkourState.vy = Math.max(parkourState.vy, 3.2);
+        playTone('laser');
       }
     }
 
@@ -2464,109 +4009,395 @@
       stopParkour();
       const canvas = document.getElementById('parkour-canvas');
       const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width || 640;
-      canvas.height = rect.height || 320;
+      canvas.width = Math.max(480, rect.width || 680);
+      canvas.height = Math.max(380, rect.height || 430);
       const ctx = canvas.getContext('2d');
       document.getElementById('parkour-overlay').classList.add('hidden');
+      document.getElementById('parkour-touch-hud').classList.remove('hidden');
 
-      const groundY = canvas.height - 44;
+      const BIOMES = [
+        { minH: 0, maxH: 24, name: '草原石階', top: '#4ade80', side: '#78716c', wallA: '#a8a29e', wallB: '#78716c' },
+        { minH: 24, maxH: 48, name: '沙漠遺跡', top: '#fde047', side: '#d97706', wallA: '#e7c68e', wallB: '#c29b61' },
+        { minH: 48, maxH: 72, name: '熔岩煉獄', top: '#f97316', side: '#7f1d1d', wallA: '#572828', wallB: '#3b1515' },
+        { minH: 72, maxH: 96, name: '極地冰川', top: '#a5f3fc', side: '#0284c7', wallA: '#bae6fd', wallB: '#7dd3fc' },
+        { minH: 96, maxH: 130, name: '天空聖樹', top: '#34d399', side: '#ca8a04', wallA: '#cbd5e1', wallB: '#94a3b8' }
+      ];
+
+      function getBiome(m) {
+        return BIOMES.find(b => m >= b.minH && m < b.maxH) || BIOMES[BIOMES.length - 1];
+      }
+
+      // Generate Spiral Tower Platforms from 0m to 120m (1m = 30px)
+      const PX_PER_M = 30;
+      const platforms = [];
+      const coins = [];
+      // Base safe platform
+      platforms.push({ id: 0, angle: 0, baseAngle: 0, arc: 0.95, y: 0, type: 'checkpoint', phase: 0, crumbleTimer: 0, broken: false });
+
+      let curAng = 0.48;
+      let curY = 58;
+      let idx = 1;
+      while (curY < 120 * PX_PER_M) {
+        const meter = curY / PX_PER_M;
+        const isCheckpoint = idx % 15 === 0;
+        let type = 'normal';
+        let arc = Math.max(0.20, 0.40 - meter * 0.0022);
+        if (isCheckpoint) {
+          type = 'checkpoint';
+          arc = 0.52;
+        } else {
+          const r = Math.random();
+          if (meter > 6 && r < 0.28) type = 'moving';
+          else if (meter > 12 && r < 0.48) type = 'crumble';
+          else if (meter > 10 && r < 0.58) type = 'bounce';
+          else if (meter > 18 && r < 0.78) type = 'lava_edge';
+        }
+        platforms.push({
+          id: idx,
+          angle: curAng,
+          baseAngle: curAng,
+          arc,
+          y: curY,
+          type,
+          phase: Math.random() * Math.PI * 2,
+          crumbleTimer: 0,
+          broken: false
+        });
+        if (Math.random() < 0.65) {
+          coins.push({ angle: curAng, y: curY + 34, taken: false });
+        }
+        const angStep = 0.52 + Math.random() * (0.36 + meter * 0.0022);
+        curAng += angStep;
+        curY += type === 'bounce' ? 120 : (62 + Math.random() * 34);
+        idx++;
+      }
+      // Summit Green Tree Platform at 120m
+      platforms.push({ id: idx, angle: curAng, baseAngle: curAng, arc: 1.25, y: 120 * PX_PER_M, type: 'summit', phase: 0, crumbleTimer: 0, broken: false });
+
+      const clouds = Array.from({ length: 12 }, (_, i) => ({
+        x: (i * 110) % 900,
+        y: 30 + (i * 43) % 180,
+        w: 55 + (i % 3) * 24,
+        spd: 0.25 + (i % 4) * 0.1
+      }));
+
       parkourState = {
         running: true,
-        dist: 0,
-        coins: 0,
-        y: groundY - 28,
+        tick: 0,
+        angle: 0,
+        camAngle: 0,
+        y: 12,
         vy: 0,
+        vxAng: 0,
+        dir: 1,
         jumps: 0,
-        speed: 4.8,
-        obstacles: [],
-        collectibles: [],
-        timer: 40
+        grounded: true,
+        dashTimer: 0,
+        dashCd: 0,
+        lives: 2,
+        coins: 0,
+        maxMeters: 0,
+        checkpoint: { angle: 0, y: 18 },
+        joyDx: 0,
+        joyDy: 0,
+        platforms,
+        items: coins,
+        clouds,
+        camY: 0,
+        won: false
       };
+
+      function wrapAngleDiff(a, b) {
+        let d = a - b;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        return d;
+      }
+
+      function respawnAtCheckpoint() {
+        parkourState.lives--;
+        playTone('boom');
+        if (parkourState.lives <= 0) {
+          endParkourRun(false);
+          return;
+        }
+        parkourState.angle = parkourState.checkpoint.angle;
+        parkourState.y = parkourState.checkpoint.y + 24;
+        parkourState.vy = 0;
+        parkourState.vxAng = 0;
+        parkourState.jumps = 0;
+        showToast(`💥 失足墜落！剩餘 ${parkourState.lives} 顆愛心，回到存檔點！`, 'warn');
+      }
 
       function loop() {
         if (!parkourState || !parkourState.running) return;
+        parkourState.tick++;
+        const st = parkourState;
         const w = canvas.width, h = canvas.height;
-        parkourState.dist += 0.25;
-        parkourState.speed = 4.8 + Math.min(5.0, parkourState.dist / 120);
+        const towerR = Math.min(135, w * 0.24);
+        const cx = w / 2;
 
-        // Physics
-        parkourState.vy += 0.56;
-        parkourState.y += parkourState.vy;
-        if (parkourState.y >= groundY - 28) {
-          parkourState.y = groundY - 28;
-          parkourState.vy = 0;
-          parkourState.jumps = 0;
-        }
+        if (st.dashTimer > 0) st.dashTimer--;
+        if (st.dashCd > 0) st.dashCd--;
 
-        // Spawn Obstacles & Coins
-        parkourState.timer--;
-        if (parkourState.timer <= 0) {
-          const tall = Math.random() < 0.35;
-          parkourState.obstacles.push({ x: w + 20, w: 22, h: tall ? 52 : 30 });
-          if (Math.random() < 0.7) {
-            parkourState.collectibles.push({ x: w + 90, y: groundY - (tall ? 90 : 65) });
+        // Horizontal input along spiral circumference
+        let move = st.joyDx;
+        if (keys['KeyA'] || keys['ArrowLeft']) move -= 1;
+        if (keys['KeyD'] || keys['ArrowRight']) move += 1;
+        move = Math.max(-1, Math.min(1, move));
+        if (Math.abs(move) > 0.08) st.dir = move > 0 ? 1 : -1;
+
+        const curMeter = Math.max(0, st.y / PX_PER_M);
+        const onIce = curMeter >= 72 && curMeter < 96;
+        const targetAngSpd = (st.dashTimer > 0 ? st.dir * 0.068 : move * 0.036);
+        st.vxAng = onIce ? st.vxAng * 0.92 + targetAngSpd * 0.08 : st.vxAng * 0.65 + targetAngSpd * 0.35;
+        st.angle += st.vxAng;
+
+        // Smooth camera rotation following player
+        st.camAngle += wrapAngleDiff(st.angle, st.camAngle) * 0.14;
+
+        // Update dynamic platforms
+        st.platforms.forEach(p => {
+          if (p.type === 'moving') {
+            p.angle = p.baseAngle + Math.sin(st.tick * 0.048 + p.phase) * 0.48;
           }
-          parkourState.timer = Math.max(42, 85 - Math.floor(parkourState.dist / 35));
-        }
-
-        const px = 64, pw = 24, ph = 28;
-        for (let i = parkourState.obstacles.length - 1; i >= 0; i--) {
-          const o = parkourState.obstacles[i];
-          o.x -= parkourState.speed;
-          if (px + pw - 4 > o.x && px + 4 < o.x + o.w && parkourState.y + ph - 4 > groundY - o.h) {
-            parkourState.running = false;
-            playTone('boom');
-            const m = Math.floor(parkourState.dist);
-            if (m > state.bestParkour) state.bestParkour = m;
-            const reward = Math.floor(m / 15) + parkourState.coins * 2;
-            if (reward > 0) state.points += reward;
-            updateHUD();
-            document.getElementById('parkour-over-desc').textContent = `跑酷距離：${m} m・金幣：${parkourState.coins}（獲得 +${reward} 積分）`;
-            document.getElementById('parkour-overlay').classList.remove('hidden');
-            return;
+          if (p.type === 'crumble') {
+            if (p.crumbleTimer > 0) {
+              p.crumbleTimer--;
+              if (p.crumbleTimer === 0) { p.broken = true; p.respawn = 110; }
+            } else if (p.broken) {
+              p.respawn--;
+              if (p.respawn <= 0) p.broken = false;
+            }
           }
-          if (o.x < -40) parkourState.obstacles.splice(i, 1);
-        }
-
-        for (let i = parkourState.collectibles.length - 1; i >= 0; i--) {
-          const c = parkourState.collectibles[i];
-          c.x -= parkourState.speed;
-          if (Math.hypot((px + 12) - c.x, (parkourState.y + 14) - c.y) < 22) {
-            parkourState.coins++;
-            playTone('coin');
-            parkourState.collectibles.splice(i, 1);
-          } else if (c.x < -20) {
-            parkourState.collectibles.splice(i, 1);
-          }
-        }
-
-        ctx.fillStyle = '#040814';
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#14b8a6';
-        ctx.fillRect(0, groundY, w, 4);
-
-        // Runner
-        ctx.fillStyle = '#2dd4bf';
-        ctx.fillRect(px, parkourState.y, pw, ph);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(px + 14, parkourState.y + 6, 5, 5);
-
-        // Obstacles
-        ctx.fillStyle = '#f43f5e';
-        parkourState.obstacles.forEach(o => ctx.fillRect(o.x, groundY - o.h, o.w, o.h));
-
-        // Coins
-        ctx.fillStyle = '#fbbf24';
-        parkourState.collectibles.forEach(c => {
-          ctx.beginPath(); ctx.arc(c.x, c.y, 9, 0, Math.PI * 2); ctx.fill();
         });
 
+        // Gravity & vertical landing
+        const prevY = st.y;
+        st.vy -= st.dashTimer > 0 ? 0.22 : 0.56;
+        st.y += st.vy;
+        st.grounded = false;
+
+        if (st.vy <= 0) {
+          for (const p of st.platforms) {
+            if (p.broken) continue;
+            if (prevY >= p.y - 4 && st.y <= p.y + 8) {
+              const dAng = Math.abs(wrapAngleDiff(st.angle, p.angle));
+              if (dAng <= p.arc * 0.52) {
+                if (!isCheatActive() && p.type === 'lava_edge' && dAng > p.arc * 0.28) {
+                  respawnAtCheckpoint();
+                  break;
+                }
+                st.y = p.y;
+                st.vy = 0;
+                st.grounded = true;
+                st.jumps = 0;
+                if (p.type === 'bounce') {
+                  st.vy = 16.5;
+                  st.grounded = false;
+                  playTone('laser');
+                } else if (p.type === 'crumble' && p.crumbleTimer === 0) {
+                  p.crumbleTimer = 36;
+                } else if (p.type === 'checkpoint') {
+                  if (p.y > st.checkpoint.y) {
+                    st.checkpoint = { angle: p.angle, y: p.y };
+                    playTone('coin');
+                  }
+                } else if (p.type === 'summit' && !st.won) {
+                  st.won = true;
+                  endParkourRun(true);
+                  return;
+                }
+                break;
+              }
+            }
+          }
+        }
+
+        // Fall below checkpoint safety floor
+        if (st.y < st.checkpoint.y - 240) {
+          respawnAtCheckpoint();
+          if (!st.running) return;
+        }
+
+        const metersNow = Math.max(0, Math.floor(st.y / PX_PER_M));
+        if (metersNow > st.maxMeters) st.maxMeters = metersNow;
+
+        // Collect coins
+        st.items.forEach(c => {
+          if (!c.taken && Math.abs(wrapAngleDiff(st.angle, c.angle)) < 0.22 && Math.abs(st.y - c.y) < 34) {
+            c.taken = true;
+            st.coins++;
+            playTone('coin');
+          }
+        });
+
+        // Camera Y follows player smoothly
+        const targetCamY = st.y - h * 0.35;
+        st.camY += (targetCamY - st.camY) * 0.14;
+
+        // ===== RENDER PARKOUR SPIRAL =====
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, '#0284c7');
+        skyGrad.addColorStop(0.6, '#38bdf8');
+        skyGrad.addColorStop(1, '#bae6fd');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Voxel Clouds
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        st.clouds.forEach(cl => {
+          cl.x = (cl.x + cl.spd) % (w + 120);
+          const cy = cl.y;
+          ctx.fillRect(cl.x - 60, cy, cl.w, 14);
+          ctx.fillRect(cl.x - 48, cy - 10, cl.w * 0.65, 12);
+        });
+
+        // Draw Central Spiral Tower Cylinder
+        const towerGrad = ctx.createLinearGradient(cx - towerR, 0, cx + towerR, 0);
+        const curBiome = getBiome(metersNow);
+        towerGrad.addColorStop(0, curBiome.wallB);
+        towerGrad.addColorStop(0.35, curBiome.wallA);
+        towerGrad.addColorStop(0.7, curBiome.wallA);
+        towerGrad.addColorStop(1, curBiome.wallB);
+        ctx.fillStyle = towerGrad;
+        const summitScreenY = h - (120 * PX_PER_M - st.camY);
+        const towerTopY = Math.max(0, summitScreenY);
+        ctx.fillRect(cx - towerR, towerTopY, towerR * 2, h - towerTopY);
+
+        // Vertical rotating brick ribs on the tower
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
+        ctx.lineWidth = 2;
+        for (let rib = 0; rib < 12; rib++) {
+          const rAng = (rib / 12) * Math.PI * 2 - st.camAngle;
+          const rel = Math.sin(rAng);
+          if (Math.cos(rAng) > 0) {
+            const rx = cx + rel * towerR;
+            ctx.beginPath();
+            ctx.moveTo(rx, towerTopY);
+            ctx.lineTo(rx, h);
+            ctx.stroke();
+          }
+        }
+
+        // Draw Summit Green Trees if visible
+        if (summitScreenY > -80 && summitScreenY < h + 40) {
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(cx - towerR - 8, summitScreenY - 12, towerR * 2 + 16, 14);
+          [-55, 0, 55].forEach(tx => {
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(cx + tx - 6, summitScreenY - 42, 12, 30);
+            ctx.fillStyle = '#16a34a';
+            ctx.fillRect(cx + tx - 22, summitScreenY - 68, 44, 30);
+          });
+        }
+
+        // Draw Visible Platforms around Tower (sorted back to front)
+        const visPlats = [];
+        st.platforms.forEach(p => {
+          if (p.broken) return;
+          const sy = h - (p.y - st.camY);
+          if (sy < -60 || sy > h + 80) return;
+          const relAng = wrapAngleDiff(p.angle, st.camAngle);
+          const depth = Math.cos(relAng);
+          if (depth < -0.35) return;
+          visPlats.push({ p, sy, relAng, depth });
+        });
+        visPlats.sort((a, b) => a.depth - b.depth);
+
+        visPlats.forEach(({ p, sy, relAng, depth }) => {
+          const b = getBiome(p.y / PX_PER_M);
+          const px = cx + Math.sin(relAng) * (towerR + 24);
+          const pw = Math.max(36, p.arc * towerR * 1.45 * (0.65 + 0.35 * Math.max(0, depth)));
+          const shake = p.crumbleTimer > 0 ? (Math.random() - 0.5) * 5 : 0;
+
+          ctx.fillStyle = p.type === 'bounce' ? '#ec4899' : (p.type === 'checkpoint' ? '#eab308' : (p.type === 'summit' ? '#10b981' : b.side));
+          ctx.fillRect(px - pw / 2 + shake, sy, pw, 16);
+          ctx.fillStyle = p.type === 'bounce' ? '#f472b6' : (p.type === 'crumble' ? '#fb923c' : b.top);
+          ctx.fillRect(px - pw / 2 + shake, sy, pw, 6);
+
+          if (p.type === 'lava_edge') {
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(px - pw / 2, sy - 4, pw * 0.22, 5);
+            ctx.fillRect(px + pw / 2 - pw * 0.22, sy - 4, pw * 0.22, 5);
+          }
+          if (p.type === 'checkpoint') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(px - 2, sy - 26, 4, 26);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(px + 2, sy - 26, 16, 11);
+          }
+          if (p.type === 'bounce') {
+            ctx.fillStyle = '#fdf2f8';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('▲', px, sy - 4);
+          }
+        });
+
+        // Draw Coins
+        st.items.forEach(c => {
+          if (c.taken) return;
+          const sy = h - (c.y - st.camY);
+          const relAng = wrapAngleDiff(c.angle, st.camAngle);
+          if (Math.cos(relAng) < 0 || sy < -20 || sy > h + 20) return;
+          const coinX = cx + Math.sin(relAng) * (towerR + 24);
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(coinX, sy, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+
+        // Draw Player (always front-center of tower)
+        const plScreenY = h - (st.y - st.camY);
+        const plX = cx + Math.sin(wrapAngleDiff(st.angle, st.camAngle)) * (towerR + 24);
+        ctx.fillStyle = st.dashTimer > 0 ? '#22d3ee' : '#f43f5e';
+        ctx.fillRect(plX - 11, plScreenY - 30, 22, 22);
+        ctx.fillStyle = '#fde68a';
+        ctx.fillRect(plX - 8, plScreenY - 42, 16, 14);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(plX + (st.dir > 0 ? 2 : -6), plScreenY - 38, 4, 4);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(plX - 9, plScreenY - 8, 7, 8);
+        ctx.fillRect(plX + 2, plScreenY - 8, 7, 8);
+
+        // Update HUD
+        document.getElementById('pk-hud-dist').textContent = `${metersNow}m / 120m`;
+        document.getElementById('pk-hud-coins').textContent = `🪙 ${st.coins}`;
+        document.getElementById('pk-hud-speed').textContent = curBiome.name;
+        const livesEl = document.getElementById('pk-hud-lives');
+        if (livesEl) livesEl.textContent = '❤️'.repeat(Math.max(0, st.lives));
+
+        const dashPct = st.dashCd <= 0 ? 100 : Math.round(((85 - st.dashCd) / 85) * 100);
+        document.getElementById('pk-dash-bar').style.width = `${dashPct}%`;
+        document.getElementById('pk-dash-text').textContent = st.dashCd <= 0 ? '⚡ 衝刺就緒' : '充能中...';
+
         document.getElementById('stage-hud').innerHTML = `
-          <span class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-400/30">距離：${Math.floor(parkourState.dist)} m</span>
-          <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30">金幣：${parkourState.coins}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/30">高度：${metersNow}m / 120m</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${curBiome.name}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30">金幣：${st.coins}</span>
         `;
+
         parkourRAF = requestAnimationFrame(loop);
       }
+
+      function endParkourRun(reachedSummit) {
+        parkourState.running = false;
+        document.getElementById('parkour-touch-hud').classList.add('hidden');
+        playTone(reachedSummit ? 'coin' : 'boom');
+        const m = reachedSummit ? 120 : parkourState.maxMeters;
+        if (m > state.bestParkour) state.bestParkour = m;
+        const reward = Math.floor(m * 1.2) + parkourState.coins * 3 + (reachedSummit ? 120 : 0);
+        if (reward > 0) state.points += reward;
+        updateHUD();
+        document.getElementById('parkour-over-title').textContent = reachedSummit ? '🏆 成功登頂螺旋高塔！' : '🏃 螺旋高塔挑戰結束！';
+        document.getElementById('parkour-over-desc').textContent = `攀爬高度：${m} m・金幣：${parkourState.coins}（獲得 +${reward} 積分）`;
+        document.getElementById('parkour-overlay').classList.remove('hidden');
+      }
+
       parkourRAF = requestAnimationFrame(loop);
     }
 
@@ -2627,16 +4458,16 @@
         wordleOver = true; inputEl.disabled = true; state.wordleWins++; state.points += 50; playTone('coin'); updateHUD();
         res.className = 'rounded-xl p-4 text-center border bg-emerald-950/70 border-emerald-500/40 text-emerald-200 space-y-2';
         res.innerHTML = `<div class="font-extrabold">🎉 猜中單字 ${wordleSecret}！獲得 +50 積分！</div>
-          <button id="btn-wordle-again" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-bold">再玩一局 (35 積分)</button>`;
+          <button id="btn-wordle-again" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-bold">再玩一局 (10 積分)</button>`;
         res.classList.remove('hidden');
-        document.getElementById('btn-wordle-again').addEventListener('click', () => launchGame('wordle', 35));
+        document.getElementById('btn-wordle-again').addEventListener('click', () => launchGame('wordle', 10));
       } else if (wordleRow >= 6) {
         wordleOver = true; inputEl.disabled = true; playTone('wrong');
         res.className = 'rounded-xl p-4 text-center border bg-rose-950/70 border-rose-500/40 text-rose-200 space-y-2';
         res.innerHTML = `<div class="font-extrabold">答案是 ${wordleSecret}！</div>
-          <button id="btn-wordle-retry" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">再試一次 (35 積分)</button>`;
+          <button id="btn-wordle-retry" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">再試一次 (10 積分)</button>`;
         res.classList.remove('hidden');
-        document.getElementById('btn-wordle-retry').addEventListener('click', () => launchGame('wordle', 35));
+        document.getElementById('btn-wordle-retry').addEventListener('click', () => launchGame('wordle', 10));
       } else {
         playTone('click');
       }
@@ -2646,10 +4477,122 @@
     let breakoutRAF = null;
     let breakoutState = null;
 
+    // ==================== GAME 13: AI TYPING SPEED DUEL ====================
+    let tdTimer = null;
+    let tdState = null;
+
+    function stopTypingDuel() {
+      if (tdTimer) { clearInterval(tdTimer); tdTimer = null; }
+    }
+
+    function startTypingDuelGame() {
+      stopTypingDuel();
+      document.getElementById('typingduel-overlay').classList.add('hidden');
+      const pool = getFilteredVocab().filter(w => { const wd = (w.word || w.en || '').trim(); return /^[a-zA-Z]+$/.test(wd) && wd.length >= 3 && wd.length <= 10; });
+      const picked = [];
+      for (let i = 0; i < 6; i++) {
+        const src = pool.length > 0 ? pool : VOCAB_BANK;
+        picked.push(src[Math.floor(Math.random() * src.length)]);
+      }
+      const target = picked.map(w => (w.word || w.en || 'apple').toLowerCase()).join(' ');
+      // AI typing speed randomly between 1.0 and 5.0 chars per second
+      const aiCps = Number((1.0 + Math.random() * 4.0).toFixed(1));
+      tdState = {
+        running: true,
+        target,
+        aiCps,
+        aiProgress: 0,
+        startTime: Date.now()
+      };
+
+      document.getElementById('td-ai-speed-badge').textContent = `🤖 AI 隨機速度：${aiCps} 字/秒`;
+      document.getElementById('td-zh-hints').innerHTML = picked.map(w => `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700"><b>${(w.word || w.en || '').toLowerCase()}</b> ${w.zh}</span>`).join('');
+      const inp = document.getElementById('typingduel-input');
+      inp.value = '';
+      inp.disabled = false;
+      setTimeout(() => inp.focus(), 60);
+
+      function renderTdText() {
+        const typed = inp.value;
+        let out = '';
+        for (let i = 0; i < tdState.target.length; i++) {
+          const ch = tdState.target[i];
+          if (i < typed.length) {
+            if (typed[i] === ch) {
+              out += `<span class="text-emerald-400">${ch}</span>`;
+            } else {
+              out += `<span class="bg-rose-600/60 text-white rounded px-0.5">${ch}</span>`;
+            }
+          } else if (i === typed.length) {
+            out += `<span class="border-b-2 border-cyan-400 text-cyan-200">${ch}</span>`;
+          } else {
+            out += `<span class="text-slate-500">${ch}</span>`;
+          }
+        }
+        document.getElementById('td-target-text').innerHTML = out;
+
+        let correctPrefix = 0;
+        for (let i = 0; i < typed.length && i < tdState.target.length; i++) {
+          if (typed[i] === tdState.target[i]) correctPrefix++;
+          else break;
+        }
+        const pPct = Math.min(100, Math.round((correctPrefix / tdState.target.length) * 100));
+        const elapsedSec = Math.max(0.5, (Date.now() - tdState.startTime) / 1000);
+        document.getElementById('td-player-pct').textContent = `${pPct}%`;
+        document.getElementById('td-player-cps').textContent = (correctPrefix / elapsedSec).toFixed(1);
+        document.getElementById('td-player-bar').style.width = `${pPct}%`;
+
+        if (typed === tdState.target && tdState.running) {
+          finishTypingDuel(true, (tdState.target.length / elapsedSec).toFixed(1));
+        }
+      }
+
+      function finishTypingDuel(playerWon, playerCps) {
+        if (!tdState || !tdState.running) return;
+        tdState.running = false;
+        stopTypingDuel();
+        inp.disabled = true;
+        if (playerWon) {
+          const reward = aiCps >= 3.5 ? 45 : 30;
+          state.typingduelWins = (state.typingduelWins || 0) + 1;
+          state.points += reward;
+          playTone('coin');
+          updateHUD();
+          document.getElementById('td-over-title').textContent = '🏆 你贏了 AI 打字機！';
+          document.getElementById('td-over-desc').textContent = `你的手速 ${playerCps} 字/秒 擊敗了 AI 的 ${aiCps} 字/秒！獲得 +${reward} 積分！`;
+        } else {
+          playTone('wrong');
+          document.getElementById('td-over-title').textContent = '🤖 AI 率先完成！';
+          document.getElementById('td-over-desc').textContent = `這局 AI 隨機速度高達 ${aiCps} 字/秒，再挑戰一次搶回勝利！`;
+        }
+        document.getElementById('typingduel-overlay').classList.remove('hidden');
+      }
+
+      document.getElementById('td-target-text').onclick = () => inp.focus();
+      inp.oninput = renderTdText;
+      renderTdText();
+
+      tdTimer = setInterval(() => {
+        if (!tdState || !tdState.running) return;
+        // Slight human jitter around aiCps
+        const step = (tdState.aiCps / 10) * (0.75 + Math.random() * 0.5);
+        tdState.aiProgress = Math.min(tdState.target.length, tdState.aiProgress + step);
+        const aiPct = Math.round((tdState.aiProgress / tdState.target.length) * 100);
+        document.getElementById('td-ai-bar').style.width = `${aiPct}%`;
+        document.getElementById('stage-hud').innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">你：${document.getElementById('td-player-pct').textContent}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30">AI (${aiCps}字/秒)：${aiPct}%</span>
+        `;
+        if (tdState.aiProgress >= tdState.target.length) {
+          finishTypingDuel(false, '0');
+        }
+      }, 100);
+    }
+
     function stopBreakout() { if (breakoutRAF) { cancelAnimationFrame(breakoutRAF); breakoutRAF = null; } }
 
     function startBreakoutGame() {
-      stopBreakout();
+      stopBreakout(); stopTypingDuel();
       const canvas = document.getElementById('breakout-canvas');
       const rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = rect.width || 600;
@@ -2679,8 +4622,9 @@
       function loop() {
         if (!breakoutState || !breakoutState.running) return;
         const b = breakoutState.ball;
-        if (keys['ArrowLeft'] || keys['KeyA']) breakoutState.paddleX -= 6;
-        if (keys['ArrowRight'] || keys['KeyD']) breakoutState.paddleX += 6;
+        const bkSens = state.sensitivity || 1.0;
+        if (keys['ArrowLeft'] || keys['KeyA']) breakoutState.paddleX -= 6 * bkSens;
+        if (keys['ArrowRight'] || keys['KeyD']) breakoutState.paddleX += 6 * bkSens;
         breakoutState.paddleX = Math.max(0, Math.min(w - breakoutState.paddleW, breakoutState.paddleX));
 
         b.x += b.vx; b.y += b.vy;
@@ -2730,6 +4674,17 @@
           document.getElementById('breakout-overlay').classList.remove('hidden');
           return;
         }
+        if (state.showHitboxes) {
+          ctx.save();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#22c55e';
+          ctx.strokeRect(breakoutState.paddleX, h - 22, breakoutState.paddleW, 12);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.strokeRect(b.x - 7, b.y - 7, 14, 14);
+          ctx.strokeStyle = '#f59e0b';
+          breakoutState.bricks.forEach(br => { if (br.alive) ctx.strokeRect(br.x, br.y, br.w, br.h); });
+          ctx.restore();
+        }
         breakoutRAF = requestAnimationFrame(loop);
       }
       breakoutRAF = requestAnimationFrame(loop);
@@ -2737,7 +4692,7 @@
 
     // ==================== NAVIGATION & LAUNCH ====================
     function stopAllGames() {
-      stopShooter(); stopSniper(); stopMole(); stopDefense(); stopSnake(); stopPvp(); stopParkour(); stopBreakout();
+      stopShooter(); stopSniper(); stopMole(); stopDefense(); stopSnake(); stopPvp(); stopPvp2d(); stopParkour(); stopBreakout(); stopTypingDuel();
     }
 
     function getActiveBookCatalog() {
@@ -2998,11 +4953,34 @@
       state.points -= cost; playTone('click'); updateHUD();
       switchTab('arcade');
       document.getElementById('arcade-lobby').classList.add('hidden');
-      document.getElementById('arcade-stage').classList.remove('hidden');
+      const _stageEl = document.getElementById('arcade-stage');
+      _stageEl.classList.remove('hidden');
+      document.body.classList.add('is-stage-fullscreen');
+      _stageEl.classList.add('stage-fullscreen');
+      const _fsLbl = document.getElementById('fullscreen-btn-label');
+      if (_fsLbl) _fsLbl.textContent = '❎ 退出全螢幕';
+      try {
+        if (_stageEl.requestFullscreen) {
+          _stageEl.requestFullscreen().then(() => { window._wqNativeFsEntered = true; }).catch(() => {});
+        } else if (_stageEl.webkitRequestFullscreen) {
+          _stageEl.webkitRequestFullscreen();
+          window._wqNativeFsEntered = true;
+        }
+      } catch (e) {}
+      setTimeout(() => {
+        if (typeof resizeShooterCanvas === 'function') resizeShooterCanvas();
+        ['defense-canvas', 'pvp-canvas', 'pvp2d-canvas', 'parkour-canvas', 'breakout-canvas'].forEach(cid => {
+          const c = document.getElementById(cid);
+          if (c && c.parentElement && !c.parentElement.closest('.hidden')) {
+            const r = c.parentElement.getBoundingClientRect();
+            if (r.width > 100 && r.height > 100) { c.width = Math.round(r.width); c.height = Math.round(r.height); }
+          }
+        });
+      }, 80);
 
       ['game-shooter-container', 'game-sniper-container', 'game-mole-container', 'game-defense-container',
        'game-memory-container', 'game-snake-container', 'game-rune-container', 'game-cipher-container',
-       'game-pvp-container', 'game-parkour-container', 'game-wordle-container', 'game-breakout-container'].forEach(id => {
+       'game-pvp-container', 'game-parkour-container', 'game-wordle-container', 'game-breakout-container', 'game-typingduel-container'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById('stage-hud').innerHTML = '';
@@ -3044,14 +5022,26 @@
         document.getElementById('stage-title').textContent = '⚔️ PVP 裝備競技場 (刀戰 / 槍戰)';
         document.getElementById('game-pvp-container').classList.remove('hidden');
         openPvpArena();
+      } else if (gameId === 'pvp2d_knife') {
+        document.getElementById('stage-title').textContent = '🗡️ 2D 經典刀戰 (Classic 2D Knife)';
+        document.getElementById('game-pvp2d-container').classList.remove('hidden');
+        startPvp2dGame('knife');
+      } else if (gameId === 'pvp2d_gun') {
+        document.getElementById('stage-title').textContent = '🔫 2D 經典槍戰 (Classic 2D Gun)';
+        document.getElementById('game-pvp2d-container').classList.remove('hidden');
+        startPvp2dGame('gun');
       } else if (gameId === 'parkour') {
-        document.getElementById('stage-title').textContent = '🏃 霓虹極限跑酷 (Parkour Runner)';
+        document.getElementById('stage-title').textContent = '🗼 螺旋高塔跑酷 (Parkour Spiral)';
         document.getElementById('game-parkour-container').classList.remove('hidden');
         startParkourGame();
       } else if (gameId === 'wordle') {
         document.getElementById('stage-title').textContent = '🟩 單字猜猜樂 (Wordle)';
         document.getElementById('game-wordle-container').classList.remove('hidden');
         startWordleGame();
+      } else if (gameId === 'typingduel') {
+        document.getElementById('stage-title').textContent = '⌨️ AI 打字比賽 (Typing Duel)';
+        document.getElementById('game-typingduel-container').classList.remove('hidden');
+        startTypingDuelGame();
       } else if (gameId === 'breakout') {
         document.getElementById('stage-title').textContent = '🧱 霓虹打磚塊 (Breakout)';
         document.getElementById('game-breakout-container').classList.remove('hidden');
@@ -3287,9 +5277,107 @@
       document.getElementById('tab-arcade').addEventListener('click', () => switchTab('arcade'));
       document.getElementById('btn-back-lobby').addEventListener('click', () => {
         stopAllGames();
+        document.body.classList.remove('is-stage-fullscreen');
+        document.getElementById('arcade-stage').classList.remove('stage-fullscreen');
+        try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
         document.getElementById('arcade-stage').classList.add('hidden');
         document.getElementById('arcade-lobby').classList.remove('hidden');
       });
+
+      
+      // Settings & Fullscreen Handlers
+      const stageEl = document.getElementById('arcade-stage');
+      const settingsPanel = document.getElementById('game-settings-panel');
+      const sensSlider = document.getElementById('setting-sensitivity');
+      const sensVal = document.getElementById('setting-sensitivity-val');
+      const hitboxChk = document.getElementById('setting-hitboxes');
+
+      function syncSettingsUI() {
+        sensSlider.value = state.sensitivity;
+        sensVal.textContent = Number(state.sensitivity).toFixed(1) + 'x';
+        hitboxChk.checked = !!state.showHitboxes;
+        stageEl.classList.toggle('show-hitboxes', !!state.showHitboxes);
+      }
+      syncSettingsUI();
+
+      document.getElementById('btn-game-settings')?.addEventListener('click', () => {
+        settingsPanel.classList.toggle('hidden');
+      });
+
+      sensSlider?.addEventListener('input', (e) => {
+        state.sensitivity = parseFloat(e.target.value) || 1.0;
+        syncSettingsUI();
+        saveState();
+      });
+
+      hitboxChk?.addEventListener('change', (e) => {
+        state.showHitboxes = !!e.target.checked;
+        syncSettingsUI();
+        saveState();
+      });
+
+      document.getElementById('btn-reset-settings')?.addEventListener('click', () => {
+        state.sensitivity = 1.0;
+        state.showHitboxes = false;
+        syncSettingsUI();
+        saveState();
+        showToast('⚙️ 已恢復預設靈敏度 (1.0x) 與關閉碰撞箱', 'info');
+      });
+
+      function updateFullscreenLabel() {
+        const isFs = !!document.fullscreenElement || stageEl.classList.contains('stage-fullscreen');
+        const lbl = document.getElementById('fullscreen-btn-label');
+        if (lbl) lbl.textContent = isFs ? '❎ 退出全螢幕' : '🖥️ 全螢幕';
+        setTimeout(() => {
+          resizeShooterCanvas();
+          ['defense-canvas', 'pvp-canvas', 'pvp2d-canvas', 'parkour-canvas', 'breakout-canvas'].forEach(cid => {
+            const c = document.getElementById(cid);
+            if (c && c.parentElement && !c.parentElement.closest('.hidden')) {
+              const r = c.parentElement.getBoundingClientRect();
+              if (r.width > 100 && r.height > 100) { c.width = Math.round(r.width); c.height = Math.round(r.height); }
+            }
+          });
+        }, 80);
+      }
+
+      window._wqNativeFsEntered = window._wqNativeFsEntered || false;
+      document.getElementById('btn-fullscreen-stage')?.addEventListener('click', async () => {
+        const isFs = !!document.fullscreenElement || stageEl.classList.contains('stage-fullscreen');
+        if (!isFs) {
+          document.body.classList.add('is-stage-fullscreen');
+          stageEl.classList.add('stage-fullscreen');
+          window._wqNativeFsEntered = false;
+          try {
+            if (stageEl.requestFullscreen) {
+              await stageEl.requestFullscreen();
+              window._wqNativeFsEntered = true;
+            } else if (stageEl.webkitRequestFullscreen) {
+              await stageEl.webkitRequestFullscreen();
+              window._wqNativeFsEntered = true;
+            }
+          } catch (e) { window._wqNativeFsEntered = false; }
+        } else {
+          document.body.classList.remove('is-stage-fullscreen');
+          stageEl.classList.remove('stage-fullscreen');
+          window._wqNativeFsEntered = false;
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+          } catch (e) {}
+        }
+        updateFullscreenLabel();
+      });
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && window._wqNativeFsEntered) {
+          window._wqNativeFsEntered = false;
+          document.body.classList.remove('is-stage-fullscreen');
+          stageEl.classList.remove('stage-fullscreen');
+        }
+        updateFullscreenLabel();
+      });
+
+      document.getElementById('btn-cheat-toggle')?.addEventListener('click', toggleOrBuyCheat);
+      document.getElementById('btn-stage-cheat')?.addEventListener('click', toggleOrBuyCheat);
+      updateCheatButton();
 
       document.getElementById('btn-download-app').addEventListener('click', () => {
         try {
@@ -3395,7 +5483,7 @@
         setTimeout(loadNextSentence, 1700);
       });
 
-      const gameCosts = { shooter: 50, sniper: 40, mole: 40, defense: 40, memory: 30, wordle: 35, pvp: 120, parkour: 90, breakout: 80, snake: 70, rune: 80, cipher: 60 };
+      const gameCosts = { shooter: 15, sniper: 15, mole: 15, defense: 15, memory: 10, wordle: 10, typingduel: 10, pvp: 120, pvp2d_knife: 40, pvp2d_gun: 40, parkour: 90, breakout: 80, snake: 70, rune: 80, cipher: 60 };
       document.querySelectorAll('[data-launch-game]').forEach(btn => {
         btn.addEventListener('click', () => { const g = btn.dataset.launchGame; launchGame(g, gameCosts[g]); });
       });
@@ -3403,10 +5491,10 @@
         btn.addEventListener('click', () => { const g = btn.dataset.quickGame; launchGame(g, gameCosts[g]); });
       });
 
-      document.getElementById('btn-shooter-replay').addEventListener('click', () => launchGame('shooter', 50));
+      document.getElementById('btn-shooter-replay').addEventListener('click', () => launchGame('shooter', 15));
       document.getElementById('btn-shooter-learn').addEventListener('click', () => switchTab('learn'));
-      document.getElementById('btn-sniper-replay').addEventListener('click', () => launchGame('sniper', 40));
-      document.getElementById('btn-defense-replay').addEventListener('click', () => launchGame('defense', 40));
+      document.getElementById('btn-sniper-replay').addEventListener('click', () => launchGame('sniper', 15));
+      document.getElementById('btn-defense-replay').addEventListener('click', () => launchGame('defense', 15));
       document.getElementById('btn-defense-fire').addEventListener('click', fireDefenseWord);
       document.getElementById('defense-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') fireDefenseWord(); });
       document.getElementById('btn-snake-replay').addEventListener('click', () => launchGame('snake', 70));
@@ -3463,7 +5551,8 @@
         e.preventDefault();
         const dx = e.touches[0].clientX - swipeStart.x;
         const dy = e.touches[0].clientY - swipeStart.y;
-        if (Math.abs(dx) > 18 || Math.abs(dy) > 18) {
+        const swipeThresh = Math.max(8, 18 / (state.sensitivity || 1.0));
+        if (Math.abs(dx) > swipeThresh || Math.abs(dy) > swipeThresh) {
           if (Math.abs(dx) > Math.abs(dy)) {
             if (dx > 0 && snakeState.dir.x !== -1) snakeState.nextDir = { x: 1, y: 0 };
             else if (dx < 0 && snakeState.dir.x !== 1) snakeState.nextDir = { x: -1, y: 0 };
@@ -3486,39 +5575,195 @@
         }
       });
       window.addEventListener('keyup', (e) => { keys[e.code] = false; });
-      // PVP Arena controls
+      // PVP Arena controls (3D Gun + 3D Knife + Roblox On-Screen Joystick & Buttons)
       document.getElementById('pvp-mode-knife').addEventListener('click', () => {
         pvpMode = 'knife';
-        document.getElementById('pvp-mode-knife').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition';
-        document.getElementById('pvp-mode-gun').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 transition';
+        document.getElementById('pvp-mode-knife').className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition';
+        document.getElementById('pvp-mode-gun').className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 transition';
       });
       document.getElementById('pvp-mode-gun').addEventListener('click', () => {
         pvpMode = 'gun';
-        document.getElementById('pvp-mode-gun').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white transition';
-        document.getElementById('pvp-mode-knife').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 transition';
+        document.getElementById('pvp-mode-gun').className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white transition';
+        document.getElementById('pvp-mode-knife').className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 transition';
       });
       document.getElementById('btn-pvp-fight').addEventListener('click', startPvpMatch);
+      document.getElementById('pvp-btn-fs-toggle')?.addEventListener('click', () => {
+        setPvpFullscreen(!pvpIsFullscreen);
+      });
 
+      // Virtual Joystick for 3D PVP
+      const pvpJoyZone = document.getElementById('pvp-joy-zone');
+      const pvpJoyKnob = document.getElementById('pvp-joy-knob');
+      pvpJoyZone.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        if (!pvpState || !pvpState.running) return;
+        pvpJoyZone.setPointerCapture(e.pointerId);
+        const r = pvpJoyZone.getBoundingClientRect();
+        pvpState.joyTouch = { id: e.pointerId, cx: r.left + r.width / 2, cy: r.top + r.height / 2, maxR: r.width * 0.4 };
+      });
+      pvpJoyZone.addEventListener('pointermove', (e) => {
+        if (!pvpState || !pvpState.joyTouch || pvpState.joyTouch.id !== e.pointerId) return;
+        e.stopPropagation();
+        const dx = e.clientX - pvpState.joyTouch.cx;
+        const dy = e.clientY - pvpState.joyTouch.cy;
+        const dist = Math.hypot(dx, dy);
+        const maxR = pvpState.joyTouch.maxR;
+        const clamped = Math.min(dist, maxR);
+        const ang = Math.atan2(dy, dx);
+        const kx = Math.cos(ang) * clamped;
+        const ky = Math.sin(ang) * clamped;
+        pvpJoyKnob.style.transform = `translate(${kx}px, ${ky}px)`;
+        pvpState.moveDx = kx / maxR;
+        pvpState.moveDy = ky / maxR;
+      });
+      const resetPvpJoy = (e) => {
+        if (pvpState && pvpState.joyTouch && (!e || pvpState.joyTouch.id === e.pointerId)) {
+          pvpState.joyTouch = null; pvpState.moveDx = 0; pvpState.moveDy = 0;
+        }
+        pvpJoyKnob.style.transform = 'translate(0px, 0px)';
+      };
+      pvpJoyZone.addEventListener('pointerup', resetPvpJoy);
+      pvpJoyZone.addEventListener('pointercancel', resetPvpJoy);
+
+      // On-Screen Action Buttons for 3D PVP
+      const pvpFireBtn = document.getElementById('pvp-btn-fire');
+      pvpFireBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (pvpState) pvpState.btnFire = true; });
+      pvpFireBtn.addEventListener('pointerup', (e) => { e.stopPropagation(); if (pvpState) pvpState.btnFire = false; });
+      pvpFireBtn.addEventListener('pointercancel', () => { if (pvpState) pvpState.btnFire = false; });
+      document.getElementById('pvp-btn-jump').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pvpTriggerJump(); });
+      document.getElementById('pvp-btn-dash').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pvpTriggerDash(); });
+      document.getElementById('pvp-btn-reload').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pvpTriggerReload(); });
+      document.getElementById('pvp-btn-grenade').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pvpTriggerGrenade(); });
+
+      // Drag on 3D PVP Canvas to Aim/Turn
       const pvpCanvas = document.getElementById('pvp-canvas');
-      function updatePvpPtr(e) {
+      pvpCanvas.addEventListener('pointerdown', (e) => {
         if (!pvpState || !pvpState.running) return;
         const rect = pvpCanvas.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        pvpState.pointerX = ((cx - rect.left) / rect.width) * pvpCanvas.width;
-        pvpState.pointerY = ((cy - rect.top) / rect.height) * pvpCanvas.height;
-      }
-      pvpCanvas.addEventListener('pointerdown', (e) => { if (pvpState) { pvpState.pointerActive = true; updatePvpPtr(e); } });
-      pvpCanvas.addEventListener('pointermove', (e) => { if (pvpState && pvpState.pointerActive) updatePvpPtr(e); });
-      window.addEventListener('pointerup', () => { if (pvpState) pvpState.pointerActive = false; });
+        const nx = (e.clientX - rect.left) / rect.width;
+        pvpState.aimTouch = { id: e.pointerId, lastX: nx };
+        if (e.pointerType === 'mouse' && e.button === 0) pvpState.mouseFire = true;
+      });
+      pvpCanvas.addEventListener('pointermove', (e) => {
+        if (!pvpState || !pvpState.running) return;
+        const rect = pvpCanvas.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        if (pvpState.aimTouch && pvpState.aimTouch.id === e.pointerId) {
+          pvpState.player.angle += (nx - pvpState.aimTouch.lastX) * 4.0 * (state.sensitivity || 1.0);
+          pvpState.aimTouch.lastX = nx;
+        } else if (e.pointerType === 'mouse' && e.movementX) {
+          pvpState.player.angle += e.movementX * 0.0045;
+        }
+      });
+      window.addEventListener('pointerup', (e) => {
+        if (!pvpState) return;
+        if (pvpState.aimTouch && pvpState.aimTouch.id === e.pointerId) pvpState.aimTouch = null;
+        pvpState.mouseFire = false;
+        pvpState.btnFire = false;
+      });
 
-      // Parkour controls
+      // 3D Parkour Controls (On-Screen Joystick & Jump/Dash Buttons + Keyboard)
+      const pkJoyZone = document.getElementById('pk-joy-zone');
+      const pkJoyKnob = document.getElementById('pk-joy-knob');
+      let pkJoyTouch = null;
+      pkJoyZone.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        if (!parkourState || !parkourState.running) return;
+        pkJoyZone.setPointerCapture(e.pointerId);
+        const r = pkJoyZone.getBoundingClientRect();
+        pkJoyTouch = { id: e.pointerId, cx: r.left + r.width / 2, cy: r.top + r.height / 2, maxR: r.width * 0.4 };
+      });
+      pkJoyZone.addEventListener('pointermove', (e) => {
+        if (!parkourState || !pkJoyTouch || pkJoyTouch.id !== e.pointerId) return;
+        e.stopPropagation();
+        const dx = e.clientX - pkJoyTouch.cx;
+        const dy = e.clientY - pkJoyTouch.cy;
+        const dist = Math.hypot(dx, dy);
+        const clamped = Math.min(dist, pkJoyTouch.maxR);
+        const ang = Math.atan2(dy, dx);
+        const kx = Math.cos(ang) * clamped;
+        const ky = Math.sin(ang) * clamped;
+        pkJoyKnob.style.transform = `translate(${kx}px, ${ky}px)`;
+        parkourState.joyDx = kx / pkJoyTouch.maxR;
+        parkourState.joyDy = ky / pkJoyTouch.maxR;
+      });
+      const resetPkJoy = () => {
+        pkJoyTouch = null;
+        if (parkourState) { parkourState.joyDx = 0; parkourState.joyDy = 0; }
+        pkJoyKnob.style.transform = 'translate(0px, 0px)';
+      };
+      pkJoyZone.addEventListener('pointerup', resetPkJoy);
+      pkJoyZone.addEventListener('pointercancel', resetPkJoy);
+
+      document.getElementById('pk-btn-jump').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); jumpParkour(); });
+      document.getElementById('pk-btn-dash').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); dashParkour(); });
+
       const pkCanvas = document.getElementById('parkour-canvas');
       pkCanvas.addEventListener('pointerdown', (e) => { e.preventDefault(); jumpParkour(); });
       document.getElementById('btn-parkour-replay').addEventListener('click', () => launchGame('parkour', 90));
+
+      // 2D Classic PVP Controls & Replay
+      document.getElementById('btn-pvp2d-replay').addEventListener('click', () => launchGame(pvp2dMode === 'knife' ? 'pvp2d_knife' : 'pvp2d_gun', 40));
+      const pvp2dCanvas = document.getElementById('pvp2d-canvas');
+      pvp2dCanvas.addEventListener('pointerdown', (e) => {
+        if (!pvp2dState || !pvp2dState.running) return;
+        const r = pvp2dCanvas.getBoundingClientRect();
+        pvp2dState.mouseX = (e.clientX - r.left) * (pvp2dCanvas.width / r.width);
+        pvp2dState.mouseY = (e.clientY - r.top) * (pvp2dCanvas.height / r.height);
+        pvp2dState.mouseDown = true;
+      });
+      pvp2dCanvas.addEventListener('pointermove', (e) => {
+        if (!pvp2dState || !pvp2dState.running) return;
+        const r = pvp2dCanvas.getBoundingClientRect();
+        pvp2dState.mouseX = (e.clientX - r.left) * (pvp2dCanvas.width / r.width);
+        pvp2dState.mouseY = (e.clientY - r.top) * (pvp2dCanvas.height / r.height);
+      });
+      window.addEventListener('pointerup', () => { if (pvp2dState) { pvp2dState.mouseDown = false; pvp2dState.btnFire = false; } });
+
+      const p2JoyZone = document.getElementById('pvp2d-joy-zone');
+      const p2JoyKnob = document.getElementById('pvp2d-joy-knob');
+      let p2JoyTouch = null;
+      p2JoyZone.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        if (!pvp2dState || !pvp2dState.running) return;
+        p2JoyZone.setPointerCapture(e.pointerId);
+        const r = p2JoyZone.getBoundingClientRect();
+        p2JoyTouch = { id: e.pointerId, cx: r.left + r.width / 2, cy: r.top + r.height / 2, maxR: r.width * 0.4 };
+      });
+      p2JoyZone.addEventListener('pointermove', (e) => {
+        if (!pvp2dState || !p2JoyTouch || p2JoyTouch.id !== e.pointerId) return;
+        e.stopPropagation();
+        const dx = e.clientX - p2JoyTouch.cx, dy = e.clientY - p2JoyTouch.cy;
+        const clamped = Math.min(Math.hypot(dx, dy), p2JoyTouch.maxR);
+        const ang = Math.atan2(dy, dx);
+        const kx = Math.cos(ang) * clamped, ky = Math.sin(ang) * clamped;
+        p2JoyKnob.style.transform = `translate(${kx}px, ${ky}px)`;
+        pvp2dState.joyDx = kx / p2JoyTouch.maxR;
+        pvp2dState.joyDy = ky / p2JoyTouch.maxR;
+      });
+      const resetP2Joy = () => {
+        p2JoyTouch = null;
+        if (pvp2dState) { pvp2dState.joyDx = 0; pvp2dState.joyDy = 0; }
+        p2JoyKnob.style.transform = 'translate(0px, 0px)';
+      };
+      p2JoyZone.addEventListener('pointerup', resetP2Joy);
+      p2JoyZone.addEventListener('pointercancel', resetP2Joy);
+      document.getElementById('pvp2d-btn-fire').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (pvp2dState) pvp2dState.btnFire = true; });
+      document.getElementById('pvp2d-btn-fire').addEventListener('pointerup', (e) => { e.stopPropagation(); if (pvp2dState) pvp2dState.btnFire = false; });
+      document.getElementById('pvp2d-btn-dash').addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        if (pvp2dState && pvp2dState.pl.dashCd <= 0) { pvp2dState.pl.dashTimer = 10; pvp2dState.pl.dashCd = 75; playTone('laser'); }
+      });
+      document.getElementById('pvp2d-btn-reload').addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        if (pvp2dState && !pvp2dState.isKnife && pvp2dState.pl.reloadTimer <= 0 && pvp2dState.pl.ammo < pvp2dState.pl.maxAmmo) {
+          pvp2dState.pl.reloadTimer = pvp2dState.weapon.reload; playTone('click');
+        }
+      });
       window.addEventListener('keydown', (e) => {
-        if ((e.code === 'Space' || e.code === 'ArrowUp') && parkourState && parkourState.running) {
-          e.preventDefault(); jumpParkour();
+        if (parkourState && parkourState.running) {
+          if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); jumpParkour(); }
+          if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { e.preventDefault(); dashParkour(); }
         }
       });
 
@@ -3532,12 +5777,15 @@
         if (!breakoutState || !breakoutState.running) return;
         const rect = bkCanvas.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const x = ((cx - rect.left) / rect.width) * bkCanvas.width;
+        const rawX = ((cx - rect.left) / rect.width) * bkCanvas.width;
+        const mid = bkCanvas.width / 2;
+        const x = mid + (rawX - mid) * (state.sensitivity || 1.0);
         breakoutState.paddleX = Math.max(0, Math.min(bkCanvas.width - breakoutState.paddleW, x - breakoutState.paddleW / 2));
       }
       bkCanvas.addEventListener('pointermove', moveBreakoutPaddle);
       bkCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); moveBreakoutPaddle(e); }, { passive: false });
       document.getElementById('btn-breakout-replay').addEventListener('click', () => launchGame('breakout', 80));
+      document.getElementById('btn-typingduel-replay').addEventListener('click', () => launchGame('typingduel', 10));
 
       window.addEventListener('resize', resizeShooterCanvas);
     });
